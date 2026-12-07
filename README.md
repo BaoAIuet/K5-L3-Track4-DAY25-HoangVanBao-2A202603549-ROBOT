@@ -141,7 +141,7 @@ docs/                  guide HTML và bài đọc thảo luận
 | Test TODO báo `NotImplementedError` | chưa làm TODO đó | bình thường trên starter, làm xong TODO thì test chuyển PASS |
 | `ModuleNotFoundError: robot_lab` / `av_lab` / `avsim` | chạy script từ sai thư mục | mọi lệnh chạy từ trong `src/robot/` hoặc `src/av/` |
 | `run_lab.py` báo thiếu dự đoán | chưa ghi dự đoán trước khi chạy thí nghiệm | `python run_lab.py predict A "..." --mssv 2xxxxxxx` rồi chạy lại |
-| `verify.py` báo `solution_sha` lệch | code đã đổi sau khi sinh kết quả | Tạo lại kết quả bằng [hướng dẫn AV](src/av/README.md#chạy-lại-thí-nghiệm) hoặc [quy tắc Robot](src/robot/RULES.md#bài-cá-nhân-và-kết-quả-thực-nghiệm), rồi kiểm lại theo hướng dẫn nộp của nhánh. |
+| `verify.py` báo `solution_sha` lệch | code đã đổi sau khi sinh kết quả | Tạo lại kết quả bằng [hướng dẫn AV](src/av/README.md#chạy-lại-thí-nghiệm) hoặc [hướng dẫn Robot](src/robot/SUBMISSION.md#chạy-lại-sau-khi-sửa-code), rồi kiểm lại theo hướng dẫn nộp của nhánh. |
 | Xe AV không hoàn thành ở một số mức trễ | nếu mọi test đều PASS thì có thể không phải lỗi code, mà là hiện tượng bài muốn bạn đo | ghi vào báo cáo kèm số đo và cơ chế bạn đề xuất |
 
 </details>

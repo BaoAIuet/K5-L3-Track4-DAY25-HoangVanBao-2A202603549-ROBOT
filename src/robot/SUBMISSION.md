@@ -14,6 +14,17 @@ Xem [quy ước tên fork và hạn nộp](../../SUBMISSION.md). Nộp URL fork 
 
 **Không commit** `.venv/`, `__pycache__/`, tệp tạm, token hay mật khẩu.
 
+## Chạy lại sau khi sửa code
+
+Nếu đã sửa `solution.py` sau khi có kết quả hoặc bộ kiểm báo lệch `solution_sha`, hãy tạo lại kết quả trước khi nộp. Khi đã ghi đủ hai dự đoán A và B, chạy từ `src/robot/` và thay `2xxxxxxx` bằng MSSV của bạn.
+
+```sh
+python run_all.py all --mssv 2xxxxxxx
+```
+
+- Nếu đã chạy bonus đường A*, thêm `--astar`. Nếu đã chạy bonus quét nhiễu LiDAR, thêm `--noise`. Nếu đã làm cả hai, thêm cả hai cờ vào lệnh trên.
+- Giữ nguyên dự đoán đã khóa và `results/runs.csv`. Ghi lý do chạy lại, cập nhật số đo trong báo cáo rồi kiểm tra trước khi nộp.
+
 ## Kiểm tra trước khi nộp
 
 Điền báo cáo cá nhân. Nếu TN A có ít hơn hai chỉ số eval, ghi số đo hiện có, số lượt tới đích dạng `X/5` và lý do thiếu số đo theo [mẫu báo cáo Robot](../../report/individual/ROBOT-template.md#2-planner--controller-tn-a). Từ `src/robot/`, dùng môi trường Python của nhánh để chạy kiểm thử.
