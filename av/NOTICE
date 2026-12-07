@@ -1,0 +1,29 @@
+NOTICE — Day 25 AV branch (Planning & Control)
+
+This folder vendors AI20K-AV-SIM (tác giả: anh Nguyễn Mậu Dũng), MIT licence.
+Upstream commit: e1486df884b1d8a0e2e037cdd13afe6a899598ce
+The upstream licence is in ./LICENSE ("Copyright (c) 2026 av-sim contributors").
+
+Vendored files (upstream path -> this folder)
+  python/avsim/**   -> avsim/**   (as-is, not modified; the coach-only package
+                                   avsim/reference/ is removed from the student copy)
+
+Actuator delay
+  AV-SIM has no actuator delay. It is added OUTSIDE the simulator by
+  av_lab/delay.py: a FIFO delay line between your policy and run_episode.
+  AV-SIM itself is not changed. An optional upstream patch with the same
+  behaviour is kept for the AV-SIM maintainer (coach copy only).
+
+Rubric
+  The 35/20/20/15/10 split and the bonus tiers (Challenge, Boss, Boss++,
+  Thách thức mở) follow the Ngày 10 lab of anh Nguyễn Mậu Dũng. The rubric
+  items were adapted to the TODOs and experiments of this lab.
+
+Written for the Day 25 lab (same MIT terms)
+  av_lab/__init__.py, av_lab/solution.py (TODO 1-7, bonus), av_lab/scaffold.py,
+  av_lab/delay.py, av_lab/experiments.py, run_lab.py, verify.py, tests/, and all
+  Markdown documents.
+
+Results
+  Every number produced here comes from the simulator. It says nothing about a
+  real vehicle.
