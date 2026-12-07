@@ -281,10 +281,17 @@ def check_report(res):
           "m/s" in text and re.search(r"\d\s?m\b", text))
     if "matrix" in res:
         e = res["matrix"]["summary_eval"][0]
-        hit = sorted(k for k in ("time_mean_ok", "cte_rms_med", "min_clearance_min")
-                     if e.get(k) is not None and _cited(text, e[k]))
-        check("báo cáo trích số của ít nhất hai chỉ số eval của TN A (matrix.summary_eval, số gốc hoặc làm tròn 2–3 chữ số)",
-              len(hit) >= 2, f"tìm thấy {hit}")
+        metrics = {k: e[k] for k in ("time_mean_ok", "cte_rms_med", "min_clearance_min") if e.get(k) is not None}
+        hit = sorted(k for k, value in metrics.items() if _cited(text, value))
+        required = min(2, len(metrics))
+        if required:
+            check(f"báo cáo trích ít nhất {required} chỉ số eval của TN A (số gốc hoặc làm tròn 2–3 chữ số)",
+                  len(hit) >= required, f"tìm thấy {hit}")
+        if required < 2:
+            reached, total = e["success"], e["n"]
+            ratio = re.search(rf"(?<![\d/]){reached}\s*/\s*{total}(?![\d/])", text)
+            check("báo cáo ghi số lượt eval tới đích khi thiếu chỉ số đo",
+                  ratio, hint=f"cần ghi {reached}/{total} theo matrix.summary_eval")
 
 
 def _cited(text, v):

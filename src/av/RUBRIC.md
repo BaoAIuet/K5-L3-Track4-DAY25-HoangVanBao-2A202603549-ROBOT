@@ -18,7 +18,7 @@ Cách chia 35 / 20 / 20 / 15 / 10 và các mức thử thách bonus lấy từ l
 | | 5 | Ba giới hạn cụ thể của kết luận, có câu trả lời thảo luận diffusion planner | mục 4 của báo cáo |
 | **Bảo vệ miệng** | 15 | Coach hỏi 2–3 câu trong buổi hoặc sau buổi. Ví dụ: "Nếu tăng `l_d` của pure pursuit gấp đôi thì ở trễ 0,3 s chuyện gì xảy ra?", "Vì sao `jerk_max` cả lượt không dùng để so độ êm được?", "Chỉ vào dòng code chống bão hoà tích phân của bạn" | Trao đổi trực tiếp |
 | **Tái lập** | 10 | | |
-| | 6 | `python verify.py --rerun` không có mục FAIL | đầu ra `verify.py` |
+| | 6 | Chạy bộ kiểm theo [hướng dẫn nộp](SUBMISSION.md#kiểm-tra-trước-khi-nộp) và sửa hết mục FAIL. Bài đã chạy `tier` cần thêm `--eval-code MA_LOP` với mã Key Coach đã phát. | đầu ra `verify.py` |
 | | 4 | Repo đủ file theo [SUBMISSION.md](SUBMISSION.md), không có file thừa (`.venv/`, ảnh chụp màn hình lớn, dữ liệu ngoài) | danh sách file trên GitHub |
 | **Tổng phần bắt buộc** | **100** | | |
 

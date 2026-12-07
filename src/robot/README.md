@@ -186,19 +186,21 @@ Các bonus cộng dồn nhưng tổng bonus tối đa +10, tổng điểm tối 
 
 ## Lệnh tóm tắt
 
-```text
-python run_all.py check              --mssv 2xxxxxxx
-python run_all.py predict A|B "..."  --mssv 2xxxxxxx
-python run_all.py arm                --mssv 2xxxxxxx      kiểm TODO 1 (IK → FK, 200 điểm)
-python run_all.py matrix             --mssv 2xxxxxxx      TN A (planner × l_d, phòng ngẫu nhiên)
-python run_all.py phase              --mssv 2xxxxxxx      TN B (l_d × bề rộng, câu hỏi mở)  [--astar]
-python run_all.py noise              --mssv 2xxxxxxx      bonus (bản đồ LiDAR tự dựng, quét nhiễu)
-python run_all.py all                --mssv 2xxxxxxx      arm + matrix + phase  [--astar] [--noise]
+Chạy từng lệnh từ `src/robot/` khi đã làm xong TODO tương ứng. Thay `2xxxxxxx` bằng MSSV và viết dự đoán của bạn trong dấu ngoặc kép trước mỗi thí nghiệm.
+
+```sh
+python run_all.py check --mssv 2xxxxxxx
+python run_all.py arm --mssv 2xxxxxxx
+python run_all.py predict A "Dự đoán của bạn cho TN A" --mssv 2xxxxxxx
+python run_all.py matrix --mssv 2xxxxxxx
+python run_all.py predict B "Dự đoán của bạn cho TN B" --mssv 2xxxxxxx
+python run_all.py phase --mssv 2xxxxxxx
 python -m pytest -q
-python verify.py --rerun
 ```
 
-Mỗi lệnh ghi một dòng vào `results/runs.csv` (thời điểm, lệnh, commit git, kết quả). Coach dùng file này để xem thứ tự bạn đã chạy.
+Sau khi điền báo cáo, chạy `python verify.py --rerun`. Xem [các lệnh bonus](#bonus-tối-đa-10-tổng-tối-đa-100) nếu làm thêm.
+
+Lệnh dự đoán và các lượt chạy thí nghiệm được ghi vào `results/runs.csv` (thời điểm, lệnh, commit git, kết quả). Coach dùng file này để xem thứ tự bạn đã chạy.
 
 ## Bản đồ thư mục
 

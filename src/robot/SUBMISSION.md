@@ -16,7 +16,7 @@ Xem [quy ước tên fork và hạn nộp](../../SUBMISSION.md). Nộp URL fork 
 
 ## Kiểm tra trước khi nộp
 
-Điền báo cáo cá nhân. Từ `src/robot/`, dùng môi trường Python của nhánh để chạy kiểm thử.
+Điền báo cáo cá nhân. Nếu TN A có ít hơn hai chỉ số eval, ghi số đo hiện có, số lượt tới đích dạng `X/5` và lý do thiếu số đo theo [mẫu báo cáo Robot](../../report/individual/ROBOT-template.md#2-planner--controller-tn-a). Từ `src/robot/`, dùng môi trường Python của nhánh để chạy kiểm thử.
 
 ```sh
 python -m pytest -q

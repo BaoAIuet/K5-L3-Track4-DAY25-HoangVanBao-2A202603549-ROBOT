@@ -24,7 +24,7 @@ Thang 100 điểm, bonus tối đa +10, tổng điểm tối đa 100.
 | **Báo cáo** | 40 | | `report/individual/<MSSV>_<HoTen>.md` |
 | | 4 | Tay máy và lưới: số điểm với tới được, sai số FK, số ô của một vật cản điểm sau khi làm phồng, có phép tính | mục 1 |
 | | 8 | Dự đoán A và B (4 điểm mỗi dự đoán) ghi **trước** khi chạy, có cơ chế. Báo cáo đối chiếu với kết quả và giải thích chỗ sai. Đoán sai mà giải thích đúng vẫn đủ điểm | `predictions` trong `results.json`, mục 0 |
-| | 8 | TN A: bảng planner × `l_d`, cặp chọn và số eval, so thời gian lập kế hoạch, cơ chế của các lượt va chạm (dựa trên ít nhất một số đo, ví dụ khoảng hở hay độ cong) | mục 2 |
+| | 8 | TN A: bảng planner × `l_d`, cặp chọn và số eval, so thời gian lập kế hoạch, cơ chế của các lượt va chạm (dựa trên ít nhất một số đo, ví dụ khoảng hở hay độ cong). Nếu thiếu số đo eval, ghi số lượt tới đích, số đo hiện có và lý do theo mẫu báo cáo | mục 2 |
 | | 10 | TN B (câu hỏi mở): mô tả ranh giới bằng quan hệ gần đúng giữa `l_d` và `W` (3), giải thích bằng hình học có ít nhất một phép tính (4), nêu một trường hợp quan hệ đó có thể sai và cách kiểm (3). Chấm theo lập luận và bằng chứng, không theo một đáp án định sẵn | mục 3 |
 | | 6 | Mọi câu so sánh hay xếp hạng nêu **metric** và **điều kiện** (`v_ref`, `l_d`, bề rộng). Mỗi câu thiếu một trong hai bị trừ 1 điểm, tối đa trừ 6 | toàn bộ báo cáo |
 | | 4 | Ba giới hạn cụ thể của kết luận, có câu trả lời thảo luận diffusion planner | mục 4 |

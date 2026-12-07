@@ -21,7 +21,7 @@ Lấy số đo từ `results.json` và `results/*.csv`. Với phép tính tay, g
 
 ## 2. Planner × controller (TN A)
 
-Ghi ít nhất hai chỉ số eval từ `matrix.summary_eval` trong `results.json`. Chép số gốc hoặc làm tròn đến 2 hay 3 chữ số thập phân.
+Ghi ít nhất hai chỉ số eval trong số thời gian tới đích trung bình, CTE rms trung vị và khoảng hở nhỏ nhất từ `matrix.summary_eval`. Chép số gốc hoặc làm tròn đến 2 hay 3 chữ số thập phân. Nếu có ít hơn hai chỉ số, ghi tất cả số đo hiện có và số lượt tới đích dạng `X/5`. Điền “không có số đo” cùng lý do ở các mục không đo được, chẳng hạn `0/5` lượt tới đích vì cả 5 lượt đều `no_path`.
 
 Seed tuning, `v_ref` = 0,6 m/s. Mỗi ô: tới đích / va chạm (trên 5), thời gian TB của lượt tới đích (s).
 

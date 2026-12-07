@@ -228,20 +228,28 @@ Nếu đã chạy `tier`, trước khi nộp dùng `python verify.py --rerun --e
 
 ## Lệnh tóm tắt
 
-```text
-python run_lab.py check            --mssv 2xxxxxxx
-python run_lab.py predict A|B|C "..." --mssv 2xxxxxxx
-python run_lab.py park             --mssv 2xxxxxxx      TN C
-python run_lab.py sweep-delay      --mssv 2xxxxxxx      TN A  [--mpc]
-python run_lab.py tune             --mssv 2xxxxxxx      TN B bước 1 (seed tuning, trễ 0,1 s)
-python run_lab.py eval             --mssv 2xxxxxxx      TN B bước 2 (seed eval, mọi mức trễ)  [--safety]
-python run_lab.py tier --eval-code XXXX [--v-set 23] --mssv 2xxxxxxx   bonus
-python run_lab.py all              --mssv 2xxxxxxx      park + sweep-delay + tune + eval  [--mpc] [--safety]
+Chạy từng lệnh từ `src/av/` khi đã làm xong TODO tương ứng. Thay `2xxxxxxx` bằng MSSV và viết dự đoán của bạn trong dấu ngoặc kép trước mỗi thí nghiệm.
+
+```sh
+python run_lab.py check --mssv 2xxxxxxx
+python run_lab.py predict C "Dự đoán của bạn cho TN C" --mssv 2xxxxxxx
+python run_lab.py park --mssv 2xxxxxxx
+python run_lab.py predict A "Dự đoán của bạn cho TN A" --mssv 2xxxxxxx
+python run_lab.py sweep-delay --mssv 2xxxxxxx
+python run_lab.py predict B "Dự đoán của bạn cho TN B" --mssv 2xxxxxxx
+python run_lab.py tune --mssv 2xxxxxxx
+python run_lab.py eval --mssv 2xxxxxxx
 python -m pytest -q
-python verify.py --rerun
 ```
 
-Mỗi lệnh ghi một dòng vào `results/runs.csv` (thời điểm, lệnh, commit git, kết quả). Coach dùng file này để xem thứ tự bạn đã chạy.
+Sau khi điền báo cáo, chọn lệnh kiểm theo bài nộp.
+
+- Bài không chạy `tier` dùng `python verify.py --rerun`.
+- Bài đã chạy `tier` dùng `python verify.py --rerun --eval-code MA_LOP`. Thay `MA_LOP` bằng mã Key Coach đã phát.
+
+Xem [cách chạy lại](#chạy-lại-thí-nghiệm) nếu sửa code sau khi đã sinh kết quả và [các lệnh bonus](#bonus-tối-đa-10-tổng-tối-đa-100) nếu làm thêm.
+
+Lệnh dự đoán và các lượt chạy thí nghiệm được ghi vào `results/runs.csv` (thời điểm, lệnh, commit git, kết quả). Coach dùng file này để xem thứ tự bạn đã chạy.
 
 ## Bản đồ thư mục
 
