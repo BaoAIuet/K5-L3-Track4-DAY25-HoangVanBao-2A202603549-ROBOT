@@ -1,6 +1,6 @@
 # Quy tắc chung Day 25 · K5 L3L4 · Track 4
 
-Áp dụng cho cả hai nhánh. Mỗi nhánh có thêm quy tắc riêng trong `robot/RULES.md` hoặc `av/RULES.md`.
+Áp dụng cho cả hai nhánh. Mỗi nhánh có thêm quy tắc riêng trong `src/robot/RULES.md` hoặc `src/av/RULES.md`.
 
 ## Bài cá nhân
 
@@ -27,4 +27,4 @@ Làm theo thông báo của Key Coach cho Day 25 về phạm vi dùng AI và m�
 
 - Lab này chỉ dùng dữ liệu mô phỏng, không cần và không được thêm dữ liệu thật vào repo.
 - Không commit token, mật khẩu hay khoá API.
-- `.gitignore` đã chặn `.venv/`, `.env`, cache và ảnh ngoài `guide/`. Không xoá các dòng đó.
+- `.gitignore` đã chặn `.venv/`, `.env`, cache và ảnh ngoài `docs/guide/`. Không xoá các dòng đó.

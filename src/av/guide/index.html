@@ -26,22 +26,22 @@ svg{max-width:100%;height:auto;display:block;margin:10px auto}svg text{fill:var(
 <h1>Nhánh AV · Lệnh lái tới chậm 0,2 s, luật nào còn giữ được xe trên làn?</h1>
 <p>Bạn viết 7 TODO: mô hình xe đạp, A* cho bãi đỗ, đổi làn bằng đa thức bậc 5, PID, pure pursuit và Stanley, bộ giữ làn và controller cao tốc. Mọi thứ chạy vòng kín trong <b>AI20K-AV-SIM</b> (tác giả: anh Mậu Dũng). Sau đó đo TN C (đỗ xe), TN A (trễ actuator) và TN B (chọn tham số controller).</p>
 <div class="pair">
-  <figure><img src="../../guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego, xe làn trái cắt vào"><figcaption>Cao tốc có xe khác: xe làn trái cắt vào trước xe ego.</figcaption></figure>
-  <figure><img src="../../guide/assets/avsim-truck.png" alt="Xe tải đứng yên chắn làn giữa ở đoạn cua"><figcaption>Đoạn cua có xe tải đứng yên chắn làn giữa.</figcaption></figure>
+  <figure><img src="../../../docs/guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego, xe làn trái cắt vào"><figcaption>Cao tốc có xe khác: xe làn trái cắt vào trước xe ego.</figcaption></figure>
+  <figure><img src="../../../docs/guide/assets/avsim-truck.png" alt="Xe tải đứng yên chắn làn giữa ở đoạn cua"><figcaption>Đoạn cua có xe tải đứng yên chắn làn giữa.</figcaption></figure>
 </div>
 <p class="meta">Ảnh và clip quay từ trình xem của AI20K-AV-SIM, xe do bộ lái mẫu điều khiển ở trễ 0 chỉ để giới thiệu khung cảnh. Không phải kết quả thí nghiệm. Mọi hình là mô phỏng.</p>
-<div class="card"><b>Quan trọng:</b> mọi lệnh chạy từ bên trong thư mục <code>av/</code>. Dùng cùng một MSSV cho mọi lệnh. <code>run_lab.py</code> không chạy TN A, B, C khi chưa có dự đoán tương ứng.</div>
+<div class="card"><b>Quan trọng:</b> mọi lệnh chạy từ bên trong thư mục <code>src/av/</code>. Dùng cùng một MSSV cho mọi lệnh. <code>run_lab.py</code> không chạy TN A, B, C khi chưa có dự đoán tương ứng.</div>
 
 <h2>Bước 0 · Cài đặt (10 phút)</h2>
-<p>Fork Public và clone theo <a href="../../README.md#bắt-đầu">Bước 0 của lab</a>. Từ gốc fork, chép khối lệnh đúng với hệ điều hành.</p>
+<p>Fork Public và clone theo <a href="../../../README.md#bắt-đầu">Bước 0 của lab</a>. Từ gốc fork, chép khối lệnh đúng với hệ điều hành.</p>
 <h3>macOS và Linux</h3>
-<pre><code>cd av
+<pre><code>cd src/av
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python run_lab.py check --mssv 2xxxxxxx</code></pre>
 <h3>Windows PowerShell</h3>
-<pre><code>cd av
+<pre><code>cd src/av
 py -m venv .venv
 $env:PYTHONUTF8 = "1"
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -58,7 +58,7 @@ $env:PYTHONUTF8 = "1"
   <text x="250" y="80" class="m">L = l_f + l_r = 2,8 m</text>
   <text x="40" y="25">β = atan(l_r tan δ / L) · bán kính quay R = L / tan δ</text>
 </svg>
-<figure><img src="../../guide/assets/avsim-parking.png" alt="Bãi đỗ nhìn từ trên, xe ở điểm xuất phát"><figcaption>Một bãi đỗ trong AI20K-AV-SIM nhìn từ trên. A* của bạn tìm đường tới ô đích trên lưới đã làm phồng, rồi bo góc bán kính <code>radius</code>.</figcaption></figure>
+<figure><img src="../../../docs/guide/assets/avsim-parking.png" alt="Bãi đỗ nhìn từ trên, xe ở điểm xuất phát"><figcaption>Một bãi đỗ trong AI20K-AV-SIM nhìn từ trên. A* của bạn tìm đường tới ô đích trên lưới đã làm phồng, rồi bo góc bán kính <code>radius</code>.</figcaption></figure>
 <p>Tính tay bán kính quay ở <code>δ_max = 0,55 rad</code>, so với bán kính bo góc <code>3 m</code> và giới hạn độ cong <code>0,40 1/m</code>.</p>
 <pre><code>python -m pytest -q -k "todo1 or todo2"
 python run_lab.py predict C "Mình đoán ... vì ..." --mssv 2xxxxxxx
@@ -97,7 +97,7 @@ python run_lab.py sweep-delay --mssv 2xxxxxxx</code></pre>
 <p class="warn">So độ êm bằng <code>jerk_max_settled</code> (bỏ 1 giây đầu), không bằng <code>jerk_max</code>: khi có trễ, lệnh đầu tiên tới như một bước nhảy với mọi luật lái.</p>
 
 <h2>Bước 3 · Controller cao tốc (45 phút) · TODO 7 · TN B</h2>
-<figure><img src="../../guide/assets/avsim-course.png" alt="Cao tốc nhìn từ trên, xe làn trái cắt vào trước xe ego"><figcaption>Nhìn từ trên: xe làn trái cắt vào trước xe ego. Controller quyết định khi nào đổi làn, lập quỹ đạo bậc 5 rồi bám bằng Stanley.</figcaption></figure>
+<figure><img src="../../../docs/guide/assets/avsim-course.png" alt="Cao tốc nhìn từ trên, xe làn trái cắt vào trước xe ego"><figcaption>Nhìn từ trên: xe làn trái cắt vào trước xe ego. Controller quyết định khi nào đổi làn, lập quỹ đạo bậc 5 rồi bám bằng Stanley.</figcaption></figure>
 <pre><code>python -m pytest -q -k todo7
 python run_lab.py predict B "Mình đoán tham số chọn ở trễ 0,1 s sẽ ... ở trễ 0,2 s vì ..." --mssv 2xxxxxxx
 python run_lab.py tune --mssv 2xxxxxxx
@@ -105,14 +105,14 @@ python run_lab.py eval --mssv 2xxxxxxx</code></pre>
 <p><code>tune</code> chọn <code>k_lat × k_soft</code> trên 4 seed tuning ở trễ 0,1 s; <code>eval</code> chạy đúng tham số đó trên 4 seed eval ở mọi mức trễ. Nếu tham số không còn tốt khi trễ đổi, nêu cơ chế, không chỉ nêu con số.</p>
 
 <h2>Bước 4 · Báo cáo</h2>
-<p>Nếu chưa có <code>report.md</code>, tạo file đó từ <a href="../report_template.md">mẫu báo cáo</a>. Điền báo cáo rồi làm theo <a href="../SUBMISSION.md#kiểm-tra-trước-khi-nộp">hướng dẫn kiểm tra và nộp bài</a> để chọn lệnh kiểm phù hợp.</p>
+<p>Chép <a href="../../../report/individual/AV-template.md">mẫu báo cáo</a> thành <code>report/individual/&lt;MSSV&gt;_&lt;HoTen&gt;.md</code> ở gốc repo. Điền báo cáo rồi làm theo <a href="../SUBMISSION.md#kiểm-tra-trước-khi-nộp">hướng dẫn kiểm tra và nộp bài</a> để chọn lệnh kiểm phù hợp.</p>
 <p>Lấy số đo thực nghiệm từ <code>results.json</code> và <code>results/*.csv</code>. Với phép tính tay, ghi công thức và tham số đã dùng. Mọi kết quả là <b>mô phỏng</b>, không suy ra cho xe thật.</p>
 
 <h2>Bonus (+10)</h2>
 <pre><code>python run_lab.py sweep-delay --mpc --mssv 2xxxxxxx    # MPC, có và không bù trễ
 python run_lab.py eval --safety --mssv 2xxxxxxx        # safety filter
 python run_lab.py tier --eval-code XXXX --v-set 23 --mssv 2xxxxxxx   # mức thử thách</code></pre>
-<p>Điều kiện từng mức và điểm trong <a href="../README.md">av/README.md</a> và <a href="../RUBRIC.md">RUBRIC.md</a>. Mã AV-SIM: MIT licence, xem <code>av/LICENSE</code> và <code>av/NOTICE</code>.</p>
+<p>Điều kiện từng mức và điểm trong <a href="../README.md">av/README.md</a> và <a href="../RUBRIC.md">RUBRIC.md</a>. Mã AV-SIM: MIT licence, xem <code>src/av/LICENSE</code> và <code>src/av/NOTICE</code>.</p>
 </main>
 <script>
 document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy';b.textContent='Chép';b.onclick=function(){var t=pre.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép'},1200)},function(){b.textContent='Chọn thủ công'})};pre.appendChild(b)});

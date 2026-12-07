@@ -1,6 +1,6 @@
 # Checkpoint Day 25 · K5 L3L4 · Track 4 · Nhánh Robot (3 giờ)
 
-Chạy mọi lệnh từ bên trong `robot/`, trong `.venv` của lab. Lệnh chi tiết ở [README](README.md).
+Chạy mọi lệnh từ bên trong `src/robot/`, trong `.venv` của lab. Lệnh chi tiết ở [README](README.md).
 
 ## 0:00–0:10 · Cài đặt
 
@@ -34,11 +34,11 @@ Chạy mọi lệnh từ bên trong `robot/`, trong `.venv` của lab. Lệnh ch
 
 ## 2:15–2:25 · Thảo luận diffusion planner
 
-- Đọc [READING.md](../READING.md) mục 1. Ghi một câu trả lời ngắn vào nháp báo cáo.
+- Đọc [READING.md](../../docs/READING.md) mục 1. Ghi một câu trả lời ngắn vào nháp báo cáo.
 
 ## 2:25–3:00 · Báo cáo và kiểm tra
 
-- Chép `report_template.md` thành `report.md`. Điền hết các chỗ `<điền ...>` bằng số đo.
+- Chép [mẫu Robot](../../report/individual/ROBOT-template.md) thành `report/individual/<MSSV>_<HoTen>.md` ở gốc repo. Điền hết các chỗ `<điền ...>` bằng số đo.
 - Mọi câu so sánh có metric và điều kiện (`v_ref`, `l_d`, bề rộng).
 - `python verify.py --rerun`: mọi mục PASS.
 - Kiểm tra danh sách file theo [SUBMISSION.md](SUBMISSION.md).

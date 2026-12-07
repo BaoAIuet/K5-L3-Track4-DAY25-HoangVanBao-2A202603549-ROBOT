@@ -6,8 +6,8 @@ runs/
 *.jpg
 *.jpeg
 *.png
-!guide/**/*.png
-!guide/*.png
+!docs/guide/**/*.png
+!docs/guide/*.png
 # environments and caches
 .venv/
 __pycache__/

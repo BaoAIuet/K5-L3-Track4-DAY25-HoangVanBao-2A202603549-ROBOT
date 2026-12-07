@@ -21,7 +21,7 @@ Thang 100 điểm, bonus tối đa +10, tổng điểm tối đa 100.
 | | 8 | `python verify.py --rerun` không có mục FAIL | đầu ra `verify.py` |
 | | 4 | `results/runs.csv` cho thấy quy trình: dự đoán → chạy, không chạy lại thí nghiệm sau khi đã xem kết quả eval mà không ghi lý do | `results/runs.csv` |
 | | 3 | Repo đủ file theo [SUBMISSION.md](SUBMISSION.md), không có file thừa (`.venv/`, ảnh lớn, dữ liệu ngoài) | danh sách file trên GitHub |
-| **Báo cáo** | 40 | | `report.md` |
+| **Báo cáo** | 40 | | `report/individual/<MSSV>_<HoTen>.md` |
 | | 4 | Tay máy và lưới: số điểm với tới được, sai số FK, số ô của một vật cản điểm sau khi làm phồng, có phép tính | mục 1 |
 | | 8 | Dự đoán A và B (4 điểm mỗi dự đoán) ghi **trước** khi chạy, có cơ chế. Báo cáo đối chiếu với kết quả và giải thích chỗ sai. Đoán sai mà giải thích đúng vẫn đủ điểm | `predictions` trong `results.json`, mục 0 |
 | | 8 | TN A: bảng planner × `l_d`, cặp chọn và số eval, so thời gian lập kế hoạch, cơ chế của các lượt va chạm (dựa trên ít nhất một số đo, ví dụ khoảng hở hay độ cong) | mục 2 |

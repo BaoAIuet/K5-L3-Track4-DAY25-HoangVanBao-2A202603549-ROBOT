@@ -27,19 +27,19 @@
 <h1>Day 25 · Lập kế hoạch và điều khiển</h1>
 <p class="sub">K5 L3L4 · Track 4 · 11/12/2026 · CS10 Kinematics, Motion Planning &amp; Control · Chọn <b>một</b> nhánh và làm hết nhánh đó.</p>
 <div class="grid">
-  <a class="card" href="../robot/guide/index.html">
+  <a class="card" href="../../src/robot/guide/index.html">
     <img src="assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D đi theo đường A* bằng pure pursuit">
     <h2>Nhánh Robot →</h2>
     <p>Robot vi sai trong phòng có vật cản, tay máy 2 khâu.</p>
     <ul><li>FK / IK tay 2 khâu, lưới chiếm chỗ từ LiDAR</li><li>A*, RRT*, làm mượt, độ cong</li><li>Pure pursuit, vòng kín 20 Hz, hành lang hẹp</li></ul>
   </a>
-  <a class="card" href="../av/guide/index.html">
+  <a class="card" href="../../src/av/guide/index.html">
     <img src="assets/avsim-cutin.gif" alt="Xe ego trên cao tốc AI20K-AV-SIM, xe làn trái cắt vào">
     <h2>Nhánh xe tự hành (AV) →</h2>
     <p>Xe trên cao tốc AI20K-AV-SIM, có xe khác và trễ actuator.</p>
     <ul><li>Mô hình xe đạp, A* cho bãi đỗ</li><li>Đổi làn bậc 5, PID, pure pursuit, Stanley</li><li>Controller cao tốc dưới trễ 0 – 0,3 s</li></ul>
   </a>
 </div>
-<p class="note">Cả hai nhánh chạy offline trên CPU, không cần tải dữ liệu. Mã nhánh AV lấy từ AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT licence. Clip nhánh Robot quay từ bản 3D MuJoCo trong repo mô phỏng robot <code>track4-sim-resources</code> của Track 4; bài lab nhánh Robot chạy bản numpy 2D cùng thuật toán. Mọi hình là mô phỏng.</p>
+<p class="note">Cả hai nhánh chạy offline trên CPU, không cần tải dữ liệu. Mã nhánh AV lấy từ AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT licence. Clip nhánh Robot quay từ bản 3D MuJoCo trong repo mô phỏng robot <code>track4-sim-resources</code> của Track 4, do <strong>Trần Đình Minh Vương (CAIR, lead mảng làm dữ liệu cho Imitation learning from Demonstrations)</strong> phát triển. Bài lab nhánh Robot chạy bản numpy 2D cùng thuật toán. Mọi hình là mô phỏng.</p>
 </body>
 </html>

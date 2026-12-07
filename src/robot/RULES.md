@@ -1,6 +1,6 @@
 # Quy tắc Day 25 · K5 L3L4 · Track 4 · Nhánh Robot
 
-Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../RULES.md). Dưới đây là phần riêng của nhánh Robot.
+Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../../RULES.md). Dưới đây là phần riêng của nhánh Robot.
 
 ## Bài cá nhân và kết quả thực nghiệm
 

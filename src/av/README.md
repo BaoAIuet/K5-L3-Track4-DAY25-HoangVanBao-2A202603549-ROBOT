@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
+  <img src="../../docs/guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ quan sát (pose, Frenet, xe khác) → chọn làn → quỹ đạo bậc 5 → 
 
 | Cao tốc có xe khác (TN A, TN B) | Đoạn cong có xe tải đứng yên |
 |---|---|
-| <img src="../guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego trên cao tốc AI20K-AV-SIM, một xe từ làn trái cắt vào trước mặt" width="420"> | <img src="../guide/assets/avsim-truck.png" alt="Camera bám sau xe ego ở đoạn cua, xe tải đứng yên chắn làn giữa" width="420"> |
+| <img src="../../docs/guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego trên cao tốc AI20K-AV-SIM, một xe từ làn trái cắt vào trước mặt" width="420"> | <img src="../../docs/guide/assets/avsim-truck.png" alt="Camera bám sau xe ego ở đoạn cua, xe tải đứng yên chắn làn giữa" width="420"> |
 | Xe ego (giữa) gặp xe làn trái cắt vào. Đây là tình huống controller của bạn phải xử lý ở TODO 7 | Xe chậm hoặc đứng yên chắn làn: controller phải quyết định đổi làn và lập quỹ đạo bậc 5 |
 
 Ảnh và clip quay từ trình xem của AI20K-AV-SIM (tác giả: anh Mậu Dũng), xe do bộ lái mẫu điều khiển ở trễ 0 chỉ để giới thiệu khung cảnh. Đây **không** phải kết quả thí nghiệm A hay B, và là **mô phỏng**.
@@ -70,12 +70,12 @@ Mốc tự kiểm từng chặng nằm trong [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Bước 0 · Cài đặt (10 phút)
 
-Fork và clone theo [Bước 0 ở README gốc](../README.md#bắt-đầu). Từ gốc fork, chạy khối cài đặt theo hệ điều hành. Sau khi cài xong, chạy các lệnh Python của bài bên trong `av/`.
+Fork và clone theo [Bước 0 ở README gốc](../../README.md#bắt-đầu). Từ gốc fork, chạy khối cài đặt theo hệ điều hành. Sau khi cài xong, chạy các lệnh Python của bài bên trong `src/av/`.
 
 ### Bash trên macOS hoặc Linux
 
 ```bash
-cd av
+cd src/av
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -85,7 +85,7 @@ python run_lab.py check --mssv 2xxxxxxx
 ### Windows PowerShell
 
 ```powershell
-cd av
+cd src/av
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe run_lab.py check --mssv 2xxxxxxx
@@ -131,7 +131,7 @@ Chạy toàn bộ test: `python -m pytest -q`. Test bonus tự `skip` khi bạn 
 Gợi ý dự đoán C: biên làm phồng vật cản (`margin`) lớn thì đường an toàn hơn nhưng dễ không tìm được đường. Với bãi của bạn thì sao?
 
 <p align="center">
-  <img src="../guide/assets/avsim-parking.png" alt="Bãi đỗ trong AI20K-AV-SIM nhìn từ trên: xe ở điểm xuất phát, ô đích và các xe đang đỗ" width="640">
+  <img src="../../docs/guide/assets/avsim-parking.png" alt="Bãi đỗ trong AI20K-AV-SIM nhìn từ trên: xe ở điểm xuất phát, ô đích và các xe đang đỗ" width="640">
   <br><sub>Một bãi đỗ trong AI20K-AV-SIM, nhìn từ trên: xe ở điểm xuất phát, chưa có đường đi. A* của bạn phải tìm đường tới ô đích mà không chạm xe đang đỗ.</sub>
 </p>
 
@@ -172,13 +172,13 @@ Gợi ý dự đoán C: biên làm phồng vật cản (`margin`) lớn thì đ�
 Câu hỏi: tham số tốt nhất ở trễ 0,1 s có còn tốt ở trễ 0,2 s không? Nếu không, nêu cơ chế, không chỉ nêu con số.
 
 <p align="center">
-  <img src="../guide/assets/avsim-course.png" alt="Toàn cảnh cao tốc nhìn từ trên trong AI20K-AV-SIM, xe làn trái cắt vào trước xe ego" width="640">
+  <img src="../../docs/guide/assets/avsim-course.png" alt="Toàn cảnh cao tốc nhìn từ trên trong AI20K-AV-SIM, xe làn trái cắt vào trước xe ego" width="640">
   <br><sub>Nhìn từ trên: xe làn trái cắt vào trước xe ego. Controller của bạn chạy trên đúng khung cảnh này, có thêm hàng đợi trễ actuator.</sub>
 </p>
 
 ### Chạy lại thí nghiệm
 
-Nếu đã sửa `solution.py` sau khi chạy thí nghiệm, tạo lại cả kết quả đỗ xe, quét trễ, tuning và eval. Khi đã ghi đủ ba dự đoán, chạy trong thư mục `av/` với MSSV của bạn.
+Nếu đã sửa `solution.py` sau khi chạy thí nghiệm, tạo lại cả kết quả đỗ xe, quét trễ, tuning và eval. Khi đã ghi đủ ba dự đoán, chạy trong thư mục `src/av/` với MSSV của bạn.
 
 ```sh
 python run_lab.py all --mssv 2xxxxxxx
@@ -190,11 +190,11 @@ python run_lab.py all --mssv 2xxxxxxx
 
 ## Thảo luận 10 phút · diffusion planner (2:15)
 
-Không code. Đọc [READING.md](../READING.md), mục 1, và thảo luận theo nhóm: planner học từ dữ liệu vẫn cần một controller bám quỹ đạo, nên kết quả thí nghiệm A của bạn có thay đổi không? Trả lời ngắn trong mục "Giới hạn" của báo cáo.
+Không code. Đọc [READING.md](../../docs/READING.md), mục 1, và thảo luận theo nhóm: planner học từ dữ liệu vẫn cần một controller bám quỹ đạo, nên kết quả thí nghiệm A của bạn có thay đổi không? Trả lời ngắn trong mục "Giới hạn" của báo cáo.
 
 ## Câu hỏi báo cáo
 
-Chép `report_template.md` thành `report.md`. Mỗi câu trả lời dẫn số từ file kết quả.
+Chép [mẫu AV](../../report/individual/AV-template.md) thành `report/individual/<MSSV>_<HoTen>.md` ở gốc repo. Mỗi câu trả lời dẫn số từ file kết quả.
 
 1. **Động học và đỗ xe (TN C).** Bán kính quay tính tay ở `δ_max`. Số bãi đỗ thành công, độ dài đường, độ cong lớn nhất. Dự đoán C đúng hay sai.
 2. **Trễ actuator (TN A).** Bảng luật × tốc độ × trễ với `completed` và CTE rms. Luật nào hỏng trước, ở tốc độ và mức trễ nào. **Cơ chế**: quãng `v·τ` so với khoảng nhìn trước và điểm đo sai số. Dự đoán A đúng hay sai.
@@ -207,7 +207,7 @@ Chép `report_template.md` thành `report.md`. Mỗi câu trả lời dẫn số
 | Bonus | Điểm | Cách chạy |
 |---|---|---|
 | **MPC** (`mpc_step`) | +3 | `python run_lab.py sweep-delay --mpc --mssv ...` thêm MPC vào TN A, cả bản không bù trễ và bản dự đoán trước qua hàng đợi (`comp_delay = τ`). Báo cáo so với pure pursuit và Stanley ở cùng tốc độ và mức trễ |
-| **Safety filter** (`safety_filter`) | +3 | `python run_lab.py eval --safety --mssv ...` chạy thêm controller có filter ở mọi mức trễ. Đây là bản đơn giản. Cách làm chặt chẽ (CBF-QP) chỉ để đọc, xem [READING.md](../READING.md) mục 2 |
+| **Safety filter** (`safety_filter`) | +3 | `python run_lab.py eval --safety --mssv ...` chạy thêm controller có filter ở mọi mức trễ. Đây là bản đơn giản. Cách làm chặt chẽ (CBF-QP) chỉ để đọc, xem [READING.md](../../docs/READING.md) mục 2 |
 | **Mức thử thách** của anh Dũng | +3 / +6 / +8 / +10 | `python run_lab.py tier --eval-code <mã do Key Coach phát> --v-set 23 --mssv ...`. Bảng điều kiện bên dưới |
 | Trình bày | +2 | Biểu đồ vẽ từ `results/*.csv` (CTE theo trễ, mỗi luật một đường), có nhãn trục và đơn vị |
 
@@ -246,7 +246,7 @@ Mỗi lệnh ghi một dòng vào `results/runs.csv` (thời điểm, lệnh, co
 ## Bản đồ thư mục
 
 ```text
-av/
+src/av/
   av_lab/
     solution.py      TODO 1–7 và 2 bonus (file bạn sửa)
     scaffold.py      nhận thức xe khác, lệnh tốc độ có giới hạn jerk (given)
@@ -256,14 +256,13 @@ av/
   run_lab.py         chạy thí nghiệm, ghi results.json và results/*.csv (given)
   tests/test_todos.py
   verify.py          kiểm bài trước khi nộp (given)
-  report_template.md
   LICENSE, NOTICE    giấy phép và ghi công AV-SIM
 ```
 
 ## Nguồn
 
 - AI20K-AV-SIM, tác giả anh Nguyễn Mậu Dũng, MIT licence, commit `e1486df`. Xem [NOTICE](NOTICE).
-- Coulter 1992 (pure pursuit); Thrun và cộng sự 2006 (Stanley); Snider 2009 (so sánh các luật lái); Werling và cộng sự 2010 (đa thức bậc 5 trong hệ Frenet); Ames và cộng sự 2017, 2019 (CBF-QP); Janner 2022, Chi 2023, Yang 2024, Zheng 2025 (diffusion planner). Danh mục đầy đủ trong [READING.md](../READING.md).
+- Coulter 1992 (pure pursuit); Thrun và cộng sự 2006 (Stanley); Snider 2009 (so sánh các luật lái); Werling và cộng sự 2010 (đa thức bậc 5 trong hệ Frenet); Ames và cộng sự 2017, 2019 (CBF-QP); Janner 2022, Chi 2023, Yang 2024, Zheng 2025 (diffusion planner). Danh mục đầy đủ trong [READING.md](../../docs/READING.md).
 
 ## Góp ý bài lab (30 giây)
 

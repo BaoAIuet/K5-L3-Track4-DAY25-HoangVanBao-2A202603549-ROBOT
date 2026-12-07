@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
+  <img src="../../docs/guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
 </p>
 
 <p align="center">
@@ -39,10 +39,10 @@ bản đồ (hoặc LiDAR) → lưới chiếm chỗ + làm phồng → A* / RRT
 
 | A* + pure pursuit trên robot 3D | IK trên tay máy 3D |
 |---|---|
-| <img src="../guide/assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D quét LiDAR, đi theo đường A* (chấm cam) bằng pure pursuit, vết thật màu xanh" width="420"> | <img src="../guide/assets/robot-arm-ik.gif" alt="Tay Franka Panda trong MuJoCo 3D bám waypoint bằng động học ngược, gắp khối đỏ đặt vào ô xanh" width="420"> |
+| <img src="../../docs/guide/assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D quét LiDAR, đi theo đường A* (chấm cam) bằng pure pursuit, vết thật màu xanh" width="420"> | <img src="../../docs/guide/assets/robot-arm-ik.gif" alt="Tay Franka Panda trong MuJoCo 3D bám waypoint bằng động học ngược, gắp khối đỏ đặt vào ô xanh" width="420"> |
 | Chấm cam: đường A* trên lưới làm phồng. Chấm xanh: vết robot do pure pursuit lái. Tia đỏ: LiDAR 90 tia. Tua nhanh 4× | Chấm cam: quỹ đạo đầu kẹp đặt trước. Chấm xanh: vết đầu kẹp sau khi IK giải góc khớp mỗi bước |
 
-Hai clip quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-resources` của Track 4, để bạn thấy các khối mình viết chạy trên robot có bánh xe và khớp thật. Bài lab dùng bản numpy 2D ở trên (robot vi sai tròn, tay 2 khâu phẳng) nên chạy nhanh và chấm tự động được. Clip là **mô phỏng**, chỉ minh hoạ, không phải kết quả thí nghiệm A hay B.
+Hai clip quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-resources` của Track 4, do **Trần Đình Minh Vương (CAIR, lead mảng làm dữ liệu cho Imitation learning from Demonstrations)** phát triển. Clip giúp bạn thấy các khối mình viết chạy trên robot có bánh xe và khớp thật. Bài lab dùng bản numpy 2D ở trên (robot vi sai tròn, tay 2 khâu phẳng) nên chạy nhanh và chấm tự động được. Clip là **mô phỏng**, chỉ minh hoạ, không phải kết quả thí nghiệm A hay B.
 
 Không tải dữ liệu, không cần mạng, không cần ROS. Toàn bộ `python run_all.py all` chạy dưới 1 phút trên CPU laptop.
 
@@ -70,12 +70,12 @@ Mốc tự kiểm từng chặng nằm trong [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Bước 0 · Cài đặt (10 phút)
 
-Fork và clone theo [Bước 0 ở README gốc](../README.md#bắt-đầu). Từ gốc fork, chạy khối cài đặt theo hệ điều hành. Sau khi cài xong, chạy các lệnh Python của bài bên trong `robot/`.
+Fork và clone theo [Bước 0 ở README gốc](../../README.md#bắt-đầu). Từ gốc fork, chạy khối cài đặt theo hệ điều hành. Sau khi cài xong, chạy các lệnh Python của bài bên trong `src/robot/`.
 
 ### Bash trên macOS hoặc Linux
 
 ```bash
-cd robot
+cd src/robot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -85,7 +85,7 @@ python run_all.py check --mssv 2xxxxxxx
 ### Windows PowerShell
 
 ```powershell
-cd robot
+cd src/robot
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe run_all.py check --mssv 2xxxxxxx
@@ -162,11 +162,11 @@ Câu hỏi báo cáo: mô tả ranh giới bằng một quan hệ gần đúng g
 
 ## Thảo luận 10 phút · diffusion planner (2:15)
 
-Không code. Đọc [READING.md](../READING.md), mục 1, và thảo luận theo nhóm: planner học từ dữ liệu (diffusion) vẫn sinh ra một đường hay một chuỗi waypoint cho controller bám. Kết quả TN A và TN B của bạn có còn đúng khi đổi planner không? Trả lời ngắn trong mục "Giới hạn" của báo cáo.
+Không code. Đọc [READING.md](../../docs/READING.md), mục 1, và thảo luận theo nhóm: planner học từ dữ liệu (diffusion) vẫn sinh ra một đường hay một chuỗi waypoint cho controller bám. Kết quả TN A và TN B của bạn có còn đúng khi đổi planner không? Trả lời ngắn trong mục "Giới hạn" của báo cáo.
 
 ## Câu hỏi báo cáo
 
-Chép `report_template.md` thành `report.md`. Mỗi câu trả lời dẫn số từ file kết quả.
+Chép [mẫu Robot](../../report/individual/ROBOT-template.md) thành `report/individual/<MSSV>_<HoTen>.md` ở gốc repo. Mỗi câu trả lời dẫn số từ file kết quả.
 
 1. **Tay máy và lưới.** Số điểm với tới được trên 200, sai số FK. Số ô một vật cản điểm chiếm sau khi làm phồng.
 2. **Planner × controller (TN A).** Bảng 4 planner × 3 `l_d` với tỉ lệ tới đích, va chạm, thời gian TB, khoảng hở nhỏ nhất. Cặp được chọn và số trên seed eval. So thời gian lập kế hoạch A* và RRT*. **Cơ chế**: vì sao một số cặp va chạm. Dự đoán A đúng hay sai.
@@ -203,7 +203,7 @@ Mỗi lệnh ghi một dòng vào `results/runs.csv` (thời điểm, lệnh, co
 ## Bản đồ thư mục
 
 ```text
-robot/
+src/robot/
   robot_lab/
     solution.py      TODO 1–7 và bonus (file bạn sửa)
     world.py         phòng, hành lang, LiDAR, va chạm, unicycle 20 Hz (given)
@@ -211,12 +211,11 @@ robot/
   run_all.py         chạy thí nghiệm, ghi results.json và results/*.csv (given)
   tests/test_todos.py
   verify.py          kiểm bài trước khi nộp (given)
-  report_template.md
 ```
 
 ## Nguồn
 
-- Hart, Nilsson, Raphael 1968 (A*); Karaman, Frazzoli 2011 (RRT*); Coulter 1992 (pure pursuit); Elfes 1989 (lưới chiếm chỗ); Lynch, Park 2017, *Modern Robotics* (động học tay máy); Janner 2022, Chi 2023 (diffusion planner). Danh mục đầy đủ trong [READING.md](../READING.md).
+- Hart, Nilsson, Raphael 1968 (A*); Karaman, Frazzoli 2011 (RRT*); Coulter 1992 (pure pursuit); Elfes 1989 (lưới chiếm chỗ); Lynch, Park 2017, *Modern Robotics* (động học tay máy); Janner 2022, Chi 2023 (diffusion planner). Danh mục đầy đủ trong [READING.md](../../docs/READING.md).
 
 ## Góp ý bài lab (30 giây)
 
