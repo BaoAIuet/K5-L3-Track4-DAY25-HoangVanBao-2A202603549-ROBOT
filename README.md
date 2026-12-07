@@ -152,7 +152,7 @@ av/                   nhánh xe tự hành
 ## Ghi công
 
 - **Nhánh AV:** gói `av/avsim/` lấy nguyên từ **AI20K-AV-SIM (tác giả: anh Nguyễn Mậu Dũng)**, MIT licence, "Copyright (c) 2026 av-sim contributors", commit `e1486df`. Xem [`av/LICENSE`](av/LICENSE) và [`av/NOTICE`](av/NOTICE). Cấu trúc rubric 35/20/20/15/10 và các mức thử thách bonus cũng lấy từ lab Ngày 10 của anh Dũng. Trễ actuator được bọc bên ngoài (`av_lab/delay.py`), không sửa AV-SIM.
-- **Nhánh Robot:** mô phỏng robot vi sai, LiDAR 2D và tay 2 khâu (`robot/robot_lab/world.py`) viết riêng cho lab bằng numpy. Quy tắc seed cá nhân giống `avsim.seeds.student_seed`.
+- **Nhánh Robot:** mô phỏng robot vi sai, LiDAR 2D và tay 2 khâu (`robot/robot_lab/world.py`) viết riêng cho lab bằng numpy. Clip quay từ repo mô phỏng robot `track4-sim-resources` của Track 4, do **Trần Đình Minh Vương (CAIR, lead mảng làm dữ liệu cho Imitation learning from Demonstrations)** phát triển. Quy tắc seed cá nhân giống `avsim.seeds.student_seed`.
 
 VinUniversity · AI20K · Track 4.
 

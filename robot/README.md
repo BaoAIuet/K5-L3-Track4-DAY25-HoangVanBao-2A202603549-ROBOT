@@ -42,7 +42,7 @@ bản đồ (hoặc LiDAR) → lưới chiếm chỗ + làm phồng → A* / RRT
 | <img src="../guide/assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D quét LiDAR, đi theo đường A* (chấm cam) bằng pure pursuit, vết thật màu xanh" width="420"> | <img src="../guide/assets/robot-arm-ik.gif" alt="Tay Franka Panda trong MuJoCo 3D bám waypoint bằng động học ngược, gắp khối đỏ đặt vào ô xanh" width="420"> |
 | Chấm cam: đường A* trên lưới làm phồng. Chấm xanh: vết robot do pure pursuit lái. Tia đỏ: LiDAR 90 tia. Tua nhanh 4× | Chấm cam: quỹ đạo đầu kẹp đặt trước. Chấm xanh: vết đầu kẹp sau khi IK giải góc khớp mỗi bước |
 
-Hai clip quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-resources` của Track 4, để bạn thấy các khối mình viết chạy trên robot có bánh xe và khớp thật. Bài lab dùng bản numpy 2D ở trên (robot vi sai tròn, tay 2 khâu phẳng) nên chạy nhanh và chấm tự động được. Clip là **mô phỏng**, chỉ minh hoạ, không phải kết quả thí nghiệm A hay B.
+Hai clip quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-resources` của Track 4, do **Trần Đình Minh Vương (CAIR, lead mảng làm dữ liệu cho Imitation learning from Demonstrations)** phát triển. Clip giúp bạn thấy các khối mình viết chạy trên robot có bánh xe và khớp thật. Bài lab dùng bản numpy 2D ở trên (robot vi sai tròn, tay 2 khâu phẳng) nên chạy nhanh và chấm tự động được. Clip là **mô phỏng**, chỉ minh hoạ, không phải kết quả thí nghiệm A hay B.
 
 Không tải dữ liệu, không cần mạng, không cần ROS. Toàn bộ `python run_all.py all` chạy dưới 1 phút trên CPU laptop.
 
