@@ -1,6 +1,6 @@
 # Quy tắc Day 25 · K5 L3L4 · Track 4 · Nhánh AV
 
-Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../RULES.md). Dưới đây là phần riêng của nhánh AV.
+Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../../RULES.md). Dưới đây là phần riêng của nhánh AV.
 
 ## Bài cá nhân và kết quả thực nghiệm
 
@@ -9,7 +9,7 @@ Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../RULES.md). Dướ
 - Tự viết code trong các khối TODO. Được đọc code có sẵn trong `avsim/` (ví dụ `avsim/realdata/planning.py`) để tham khảo, nhưng không gọi thẳng các hàm lập kế hoạch hay bám đường trong đó thay cho phần TODO.
 - Muốn thử thêm (ví dụ `l_d` khác, mức trễ 0,15 s) thì gọi `av_lab.experiments.episode` trong một script riêng, ghi lệnh và số vào báo cáo, ghi rõ đây là thí nghiệm thêm.
 - Dự đoán ghi bằng `run_lab.py predict` trước khi chạy thí nghiệm. Không xoá hay viết lại `results.json` để đổi dự đoán.
-- Chọn tham số trên seed tuning (`tune`), báo số trên seed eval (`eval`). Chạy lại `tune` sau khi đã có `eval` thì phải ghi lý do trong báo cáo. `results/runs.csv` lưu thứ tự các lệnh.
+- Chọn tham số trên seed tuning (`tune`), báo số trên seed eval (`eval`). Nếu cần chạy lại vì lý do kỹ thuật, làm theo [hướng dẫn chạy lại](README.md#chạy-lại-thí-nghiệm), giữ `results/runs.csv` và ghi lý do trong mục Controller cao tốc của báo cáo. Coach đối chiếu nhật ký và lý do khi chấm 8 điểm quy trình.
 - `verify.py` kiểm `results.json`, `results/*.csv` và `results/runs.csv` với nhau và với `solution.py` hiện tại (qua mã hash). Sửa `solution.py` sau khi chạy thì phải chạy lại các lệnh đã chạy. Không sửa tay, xoá hay chép đè các file kết quả. Khi chấm, coach chạy lại bài của bạn trong một starter sạch.
 
 ## AI-SIM và ghi công

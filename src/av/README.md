@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
+  <img src="../../docs/guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ quan sát (pose, Frenet, xe khác) → chọn làn → quỹ đạo bậc 5 → 
 
 | Cao tốc có xe khác (TN A, TN B) | Đoạn cong có xe tải đứng yên |
 |---|---|
-| <img src="../guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego trên cao tốc AI20K-AV-SIM, một xe từ làn trái cắt vào trước mặt" width="420"> | <img src="../guide/assets/avsim-truck.png" alt="Camera bám sau xe ego ở đoạn cua, xe tải đứng yên chắn làn giữa" width="420"> |
+| <img src="../../docs/guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego trên cao tốc AI20K-AV-SIM, một xe từ làn trái cắt vào trước mặt" width="420"> | <img src="../../docs/guide/assets/avsim-truck.png" alt="Camera bám sau xe ego ở đoạn cua, xe tải đứng yên chắn làn giữa" width="420"> |
 | Xe ego (giữa) gặp xe làn trái cắt vào. Đây là tình huống controller của bạn phải xử lý ở TODO 7 | Xe chậm hoặc đứng yên chắn làn: controller phải quyết định đổi làn và lập quỹ đạo bậc 5 |
 
 Ảnh và clip quay từ trình xem của AI20K-AV-SIM (tác giả: anh Mậu Dũng), xe do bộ lái mẫu điều khiển ở trễ 0 chỉ để giới thiệu khung cảnh. Đây **không** phải kết quả thí nghiệm A hay B, và là **mô phỏng**.
@@ -51,7 +51,7 @@ Không tải dữ liệu, không cần mạng. Toàn bộ `python run_lab.py all
 > - **Ghi dự đoán trước khi chạy.** `run_lab.py` không chạy thí nghiệm A, B hay C khi chưa có dự đoán tương ứng. Dự đoán không sửa được sau khi thí nghiệm đã có kết quả. Đoán sai vẫn được điểm, miễn là bạn giải thích được vì sao sai.
 > - **Chọn trên seed tuning, báo trên seed eval.** `tune` chỉ dùng seed tuning. `eval` dùng đúng tham số `tune` đã chọn.
 > - **Mọi câu xếp hạng phải nêu metric và điều kiện.** Ví dụ theo mẫu: "ở `<v>` m/s, trễ `<τ>` s, `<luật X>` có CTE rms ... m, còn `<luật Y>` ...". Câu "luật X tốt hơn" không có hai thứ đó nên không được điểm.
-> - Mọi số trong báo cáo lấy từ `results.json` và `results/*.csv` do code của bạn sinh ra. Mọi kết quả là **mô phỏng**, không suy ra cho xe thật.
+> - Lấy số đo thực nghiệm từ `results.json` và `results/*.csv` do code của bạn sinh ra. Với phép tính tay, ghi công thức và tham số đã dùng. Mọi kết quả là **mô phỏng**, không suy ra cho xe thật.
 
 > Đây là tài liệu hỗ trợ học tập của Track 4. Các ngưỡng là khuyến nghị cho buổi lab, không phải yêu cầu đánh giá chính thức của chương trình.
 
@@ -70,12 +70,12 @@ Mốc tự kiểm từng chặng nằm trong [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Bước 0 · Cài đặt (10 phút)
 
-Mọi lệnh chạy **từ bên trong `av/`**.
+Fork và clone theo [Bước 0 ở README gốc](../../README.md#bắt-đầu). Từ gốc fork, chạy khối cài đặt theo hệ điều hành. Sau khi cài xong, chạy các lệnh Python của bài bên trong `src/av/`.
 
 ### Bash trên macOS hoặc Linux
 
 ```bash
-cd av
+cd src/av
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -85,13 +85,15 @@ python run_lab.py check --mssv 2xxxxxxx
 ### Windows PowerShell
 
 ```powershell
-cd av
+cd src/av
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe run_lab.py check --mssv 2xxxxxxx
 ```
 
-`check` in phiên bản Python, numpy và từng TODO đã chạy được hay chưa. Trên bản đề, mọi TODO báo `chưa làm` là đúng. Thay `2xxxxxxx` bằng MSSV của bạn. **Dùng cùng một MSSV cho mọi lệnh**, vì seed của bạn sinh từ MSSV.
+Trên PowerShell, dùng `.\.venv\Scripts\python.exe` thay cho `python` ở các lệnh tiếp theo nếu bạn chưa kích hoạt môi trường. Nếu đầu ra tiếng Việt lỗi khi lưu log, đặt `$env:PYTHONUTF8 = "1"` trong terminal rồi chạy lại.
+
+`check` in phiên bản Python, numpy và từng TODO đã chạy được hay chưa. Trên bản đề, mọi TODO có nhãn `[todo]` là đúng. Thay `2xxxxxxx` bằng MSSV của bạn. **Dùng cùng một MSSV cho mọi lệnh**, vì seed của bạn sinh từ MSSV.
 
 ## Danh sách TODO
 
@@ -99,15 +101,15 @@ Mọi TODO nằm trong `av_lab/solution.py`, giữa `# BEGIN TODO n` và `# END 
 
 | TODO | Hàm | Việc cần làm | Test |
 |---|---|---|---|
-| 1 | `bicycle_step`, `turning_radius` | Mô hình xe đạp tham chiếu trọng tâm: `β = atan(l_r tan δ / L)`, tích phân Euler 1 bước, tốc độ không âm. Bán kính quay `L / tan δ`, giữ dấu, `inf` khi `δ = 0` | `pytest -k todo1` |
-| 2 | `astar`, `plan_parking` | A* 8 hướng, chi phí 1 / √2, heuristic Euclid, không cắt góc qua ô bị chặn. `plan_parking`: làm phồng vật cản (`inflate`, given), chạy A*, bỏ điểm thừa khi đường thẳng tắt vẫn trống, bo góc bằng cung bán kính `radius` (`fillet`, given), lấy mẫu lại mỗi 0,25 m | `pytest -k todo2` |
-| 3 | `quintic_lane_change`, `min_duration` | Đa thức bậc 5 `d(t)` từ `(d0, ḋ0, 0)` tới `(d1, 0, 0)` trong `T` giây, `s = s0 + v t`, đổi sang x-y bằng `road.to_xy`. `min_duration`: `T` nhỏ nhất để gia tốc ngang ≤ `a_lat_max` và jerk ngang ≤ `j_lat_max` | `pytest -k todo3` |
-| 4 | `pid_step` | PID rời rạc: đạo hàm theo sai số (không đạo hàm bước đầu), kẹp đầu ra, chống bão hoà tích phân | `pytest -k todo4` |
-| 5 | `pure_pursuit`, `stanley` | Pure pursuit `δ = atan(2 L sin α / l_d)`. Stanley `δ = e_ψ + atan(k e / (k_soft + v))`, sai số đo tại **trục trước** | `pytest -k todo5` |
-| 6 | `LaneKeeper.__call__` | Giữ làn xuất phát: điểm nhìn trước (pure pursuit) hoặc điểm gần nhất ở trục trước (Stanley), cộng feed-forward độ cong, PI tốc độ với giới hạn tốc độ vào cua | `pytest -k todo6` |
-| 7 | `Controller.__call__` (3 khối) | Khi nào đổi làn (xe chậm chắn trước và làn đích an toàn, về làn phải khi trống), kế hoạch ngang bằng `quintic_lane_change` với `T = max(t_lc, min_duration(...))`, bám bằng Stanley trên `d` đã lập kế hoạch cộng feed-forward | `pytest -k todo7` |
-| Bonus | `mpc_step` | MPC ngang tuyến tính, giải bằng gradient chiếu có giới hạn góc lái và tốc độ đổi góc lái | `pytest -k mpc` |
-| Bonus | `safety_filter` | Kẹp gia tốc ngang `v² tan δ / L ≤ a_lat_max`. Phanh khi TTC < `ttc_min` với mức giảm tốc dừng được sự áp sát trước `d0` | `pytest -k safety` |
+| 1 | `bicycle_step`, `turning_radius` | Mô hình xe đạp tham chiếu trọng tâm: `β = atan(l_r tan δ / L)`, tích phân Euler 1 bước, tốc độ không âm. Bán kính quay `L / tan δ`, giữ dấu, `inf` khi `δ = 0` | `python -m pytest -k todo1` |
+| 2 | `astar`, `plan_parking` | A* 8 hướng, chi phí 1 / √2, heuristic Euclid, không cắt góc qua ô bị chặn. `plan_parking`: làm phồng vật cản (`inflate`, given), chạy A*, bỏ điểm thừa khi đường thẳng tắt vẫn trống, bo góc bằng cung bán kính `radius` (`fillet`, given), lấy mẫu lại mỗi 0,25 m | `python -m pytest -k todo2` |
+| 3 | `quintic_lane_change`, `min_duration` | Đa thức bậc 5 `d(t)` từ `(d0, ḋ0, 0)` tới `(d1, 0, 0)` trong `T` giây, `s = s0 + v t`, đổi sang x-y bằng `road.to_xy`. `min_duration`: `T` nhỏ nhất để gia tốc ngang ≤ `a_lat_max` và jerk ngang ≤ `j_lat_max` | `python -m pytest -k todo3` |
+| 4 | `pid_step` | PID rời rạc: đạo hàm theo sai số (không đạo hàm bước đầu), kẹp đầu ra, chống bão hoà tích phân | `python -m pytest -k todo4` |
+| 5 | `pure_pursuit`, `stanley` | Pure pursuit `δ = atan(2 L sin α / l_d)`. Stanley `δ = e_ψ + atan(k e / (k_soft + v))`, sai số đo tại **trục trước** | `python -m pytest -k todo5` |
+| 6 | `LaneKeeper.__call__` | Giữ làn xuất phát: điểm nhìn trước (pure pursuit) hoặc điểm gần nhất ở trục trước (Stanley), cộng feed-forward độ cong, PI tốc độ với giới hạn tốc độ vào cua | `python -m pytest -k todo6` |
+| 7 | `Controller.__call__` (3 khối) | Khi nào đổi làn (xe chậm chắn trước và làn đích an toàn, về làn phải khi trống), kế hoạch ngang bằng `quintic_lane_change` với `T = max(t_lc, min_duration(...))`, bám bằng Stanley trên `d` đã lập kế hoạch cộng feed-forward | `python -m pytest -k todo7` |
+| Bonus | `mpc_step` | MPC ngang tuyến tính, giải bằng gradient chiếu có giới hạn góc lái và tốc độ đổi góc lái | `python -m pytest -k mpc` |
+| Bonus | `safety_filter` | Kẹp gia tốc ngang `v² tan δ / L ≤ a_lat_max`. Phanh khi TTC < `ttc_min` với mức giảm tốc dừng được sự áp sát trước `d0` | `python -m pytest -k safety` |
 
 `av_lab/scaffold.py` (given) lo phần nhận thức xe khác (`perceive`, `lead_gap`, `lane_is_safe`) và lệnh tốc độ có giới hạn jerk (`speed_command`). Bạn chỉ viết hành vi.
 
@@ -115,8 +117,8 @@ Chạy toàn bộ test: `python -m pytest -q`. Test bonus tự `skip` khi bạn 
 
 ## Bước 1 · Xe đạp và đỗ xe (35 phút) · TN C
 
-1. Làm TODO 1, chạy `pytest -k todo1`. Tính tay bán kính quay ở góc lái tối đa: `L = 2,8 m`, `δ_max = 0,55 rad`. So nó với bán kính bo góc mặc định `radius = 3 m` của `plan_parking` và giới hạn độ cong 0,40 1/m của `check_path`: xe có quay kịp cung bo đó không? Lượt bám đường (`follow`) sẽ trả lời.
-2. Làm TODO 2, chạy `pytest -k todo2`.
+1. Làm TODO 1, chạy `python -m pytest -k todo1`. Tính tay bán kính quay ở góc lái tối đa: `L = 2,8 m`, `δ_max = 0,55 rad`. So nó với bán kính bo góc mặc định `radius = 3 m` của `plan_parking` và giới hạn độ cong 0,40 1/m của `check_path`: xe có quay kịp cung bo đó không? Lượt bám đường (`follow`) sẽ trả lời.
+2. Làm TODO 2, chạy `python -m pytest -k todo2`.
 3. Ghi dự đoán rồi chạy thí nghiệm C:
 
    ```bash
@@ -129,13 +131,13 @@ Chạy toàn bộ test: `python -m pytest -q`. Test bonus tự `skip` khi bạn 
 Gợi ý dự đoán C: biên làm phồng vật cản (`margin`) lớn thì đường an toàn hơn nhưng dễ không tìm được đường. Với bãi của bạn thì sao?
 
 <p align="center">
-  <img src="../guide/assets/avsim-parking.png" alt="Bãi đỗ trong AI20K-AV-SIM nhìn từ trên: xe ở điểm xuất phát, ô đích và các xe đang đỗ" width="640">
+  <img src="../../docs/guide/assets/avsim-parking.png" alt="Bãi đỗ trong AI20K-AV-SIM nhìn từ trên: xe ở điểm xuất phát, ô đích và các xe đang đỗ" width="640">
   <br><sub>Một bãi đỗ trong AI20K-AV-SIM, nhìn từ trên: xe ở điểm xuất phát, chưa có đường đi. A* của bạn phải tìm đường tới ô đích mà không chạm xe đang đỗ.</sub>
 </p>
 
 ## Bước 2 · Đổi làn, PID, luật lái (45 phút) · TN A
 
-1. Làm TODO 3, 4, 5, 6. Chạy `pytest -k "todo3 or todo4 or todo5 or todo6"`.
+1. Làm TODO 3, 4, 5, 6. Chạy `python -m pytest -k "todo3 or todo4 or todo5 or todo6"`.
 2. Ghi dự đoán **có cơ chế**, rồi chạy thí nghiệm A:
 
    ```bash
@@ -154,7 +156,7 @@ Gợi ý dự đoán C: biên làm phồng vật cản (`margin`) lớn thì đ�
 
 ## Bước 3 · Controller cao tốc (45 phút) · TN B
 
-1. Làm TODO 7, chạy `pytest -k todo7`. Muốn xem một lượt chạy riêng thì gọi `av_lab.experiments.episode("controller", seed)` trong Python: hàm trả về một dòng số đo.
+1. Làm TODO 7, chạy `python -m pytest -k todo7`. Muốn xem một lượt chạy riêng thì gọi `av_lab.experiments.episode("controller", seed)` trong Python: hàm trả về một dòng số đo.
 2. Ghi dự đoán rồi chạy thí nghiệm B:
 
    ```bash
@@ -170,19 +172,29 @@ Gợi ý dự đoán C: biên làm phồng vật cản (`margin`) lớn thì đ�
 Câu hỏi: tham số tốt nhất ở trễ 0,1 s có còn tốt ở trễ 0,2 s không? Nếu không, nêu cơ chế, không chỉ nêu con số.
 
 <p align="center">
-  <img src="../guide/assets/avsim-course.png" alt="Toàn cảnh cao tốc nhìn từ trên trong AI20K-AV-SIM, xe làn trái cắt vào trước xe ego" width="640">
+  <img src="../../docs/guide/assets/avsim-course.png" alt="Toàn cảnh cao tốc nhìn từ trên trong AI20K-AV-SIM, xe làn trái cắt vào trước xe ego" width="640">
   <br><sub>Nhìn từ trên: xe làn trái cắt vào trước xe ego. Controller của bạn chạy trên đúng khung cảnh này, có thêm hàng đợi trễ actuator.</sub>
 </p>
 
-Chạy cả ba thí nghiệm một lần: `python run_lab.py all --mssv 2xxxxxxx` (cần đủ 3 dự đoán).
+### Chạy lại thí nghiệm
+
+Nếu đã sửa `solution.py` sau khi chạy thí nghiệm, tạo lại cả kết quả đỗ xe, quét trễ, tuning và eval. Khi đã ghi đủ ba dự đoán, chạy trong thư mục `src/av/` với MSSV của bạn.
+
+```sh
+python run_lab.py all --mssv 2xxxxxxx
+```
+
+- Nếu bài có bonus MPC hoặc safety filter, thêm cờ `--mpc` hoặc `--safety` tương ứng vào lệnh `all`. Nếu làm cả hai, thêm cả hai cờ.
+- Nếu bài có bonus `tier`, chạy lại lệnh `tier` sau `all` với mã lớp và `--v-set` đã dùng.
+- Giữ dự đoán và `results/runs.csv`. Ghi lý do chạy lại ở mục Controller cao tốc, cập nhật số đo trong báo cáo rồi [kiểm tra trước khi nộp](SUBMISSION.md#kiểm-tra-trước-khi-nộp).
 
 ## Thảo luận 10 phút · diffusion planner (2:15)
 
-Không code. Đọc [READING.md](../READING.md), mục 1, và thảo luận theo nhóm: planner học từ dữ liệu vẫn cần một controller bám quỹ đạo, nên kết quả thí nghiệm A của bạn có thay đổi không? Trả lời ngắn trong mục "Giới hạn" của báo cáo.
+Không code. Đọc [READING.md](../../docs/READING.md), mục 1, và thảo luận theo nhóm: planner học từ dữ liệu vẫn cần một controller bám quỹ đạo, nên kết quả thí nghiệm A của bạn có thay đổi không? Trả lời ngắn trong mục "Giới hạn" của báo cáo.
 
 ## Câu hỏi báo cáo
 
-Chép `report_template.md` thành `report.md`. Mỗi câu trả lời dẫn số từ file kết quả.
+Chép [mẫu AV](../../report/individual/AV-template.md) thành `report/individual/<MSSV>_<HoTen>.md` ở gốc repo. Mỗi câu trả lời dẫn số từ file kết quả.
 
 1. **Động học và đỗ xe (TN C).** Bán kính quay tính tay ở `δ_max`. Số bãi đỗ thành công, độ dài đường, độ cong lớn nhất. Dự đoán C đúng hay sai.
 2. **Trễ actuator (TN A).** Bảng luật × tốc độ × trễ với `completed` và CTE rms. Luật nào hỏng trước, ở tốc độ và mức trễ nào. **Cơ chế**: quãng `v·τ` so với khoảng nhìn trước và điểm đo sai số. Dự đoán A đúng hay sai.
@@ -190,12 +202,12 @@ Chép `report_template.md` thành `report.md`. Mỗi câu trả lời dẫn số
 4. **Giới hạn.** Ba giới hạn cụ thể của kết luận, trong đó có "chỉ là mô phỏng", "một seed đường cho TN A", và câu trả lời thảo luận diffusion planner.
 5. **Bonus (nếu làm).** MPC, có và không có bù trễ. Safety filter: an toàn đổi lấy gì, dẫn `jerk_max_settled` và CTE rms có và không có filter.
 
-## Bonus (tối đa +10, tổng tối đa 110)
+## Bonus (tối đa +10, tổng tối đa 100)
 
 | Bonus | Điểm | Cách chạy |
 |---|---|---|
 | **MPC** (`mpc_step`) | +3 | `python run_lab.py sweep-delay --mpc --mssv ...` thêm MPC vào TN A, cả bản không bù trễ và bản dự đoán trước qua hàng đợi (`comp_delay = τ`). Báo cáo so với pure pursuit và Stanley ở cùng tốc độ và mức trễ |
-| **Safety filter** (`safety_filter`) | +3 | `python run_lab.py eval --safety --mssv ...` chạy thêm controller có filter ở mọi mức trễ. Đây là bản đơn giản. Cách làm chặt chẽ (CBF-QP) chỉ để đọc, xem [READING.md](../READING.md) mục 2 |
+| **Safety filter** (`safety_filter`) | +3 | `python run_lab.py eval --safety --mssv ...` chạy thêm controller có filter ở mọi mức trễ. Đây là bản đơn giản. Cách làm chặt chẽ (CBF-QP) chỉ để đọc, xem [READING.md](../../docs/READING.md) mục 2 |
 | **Mức thử thách** của anh Dũng | +3 / +6 / +8 / +10 | `python run_lab.py tier --eval-code <mã do Key Coach phát> --v-set 23 --mssv ...`. Bảng điều kiện bên dưới |
 | Trình bày | +2 | Biểu đồ vẽ từ `results/*.csv` (CTE theo trễ, mỗi luật một đường), có nhãn trục và đơn vị |
 
@@ -212,27 +224,37 @@ Mức thử thách chạy controller (tham số đã chọn ở `tune`) ở tr�
 
 Các bonus cộng dồn nhưng tổng bonus tối đa +10.
 
+Nếu đã chạy `tier`, trước khi nộp dùng `python verify.py --rerun --eval-code MA_LOP` với mã Key Coach đã phát.
+
 ## Lệnh tóm tắt
 
-```text
-python run_lab.py check            --mssv 2xxxxxxx
-python run_lab.py predict A|B|C "..." --mssv 2xxxxxxx
-python run_lab.py park             --mssv 2xxxxxxx      TN C
-python run_lab.py sweep-delay      --mssv 2xxxxxxx      TN A  [--mpc]
-python run_lab.py tune             --mssv 2xxxxxxx      TN B bước 1 (seed tuning, trễ 0,1 s)
-python run_lab.py eval             --mssv 2xxxxxxx      TN B bước 2 (seed eval, mọi mức trễ)  [--safety]
-python run_lab.py tier --eval-code XXXX [--v-set 23] --mssv 2xxxxxxx   bonus
-python run_lab.py all              --mssv 2xxxxxxx      park + sweep-delay + tune + eval  [--mpc] [--safety]
+Chạy từng lệnh từ `src/av/` khi đã làm xong TODO tương ứng. Thay `2xxxxxxx` bằng MSSV và viết dự đoán của bạn trong dấu ngoặc kép trước mỗi thí nghiệm.
+
+```sh
+python run_lab.py check --mssv 2xxxxxxx
+python run_lab.py predict C "Dự đoán của bạn cho TN C" --mssv 2xxxxxxx
+python run_lab.py park --mssv 2xxxxxxx
+python run_lab.py predict A "Dự đoán của bạn cho TN A" --mssv 2xxxxxxx
+python run_lab.py sweep-delay --mssv 2xxxxxxx
+python run_lab.py predict B "Dự đoán của bạn cho TN B" --mssv 2xxxxxxx
+python run_lab.py tune --mssv 2xxxxxxx
+python run_lab.py eval --mssv 2xxxxxxx
 python -m pytest -q
-python verify.py --rerun
 ```
 
-Mỗi lệnh ghi một dòng vào `results/runs.csv` (thời điểm, lệnh, commit git, kết quả). Coach dùng file này để xem thứ tự bạn đã chạy.
+Sau khi điền báo cáo, chọn lệnh kiểm theo bài nộp.
+
+- Bài không chạy `tier` dùng `python verify.py --rerun`.
+- Bài đã chạy `tier` dùng `python verify.py --rerun --eval-code MA_LOP`. Thay `MA_LOP` bằng mã Key Coach đã phát.
+
+Xem [cách chạy lại](#chạy-lại-thí-nghiệm) nếu sửa code sau khi đã sinh kết quả và [các lệnh bonus](#bonus-tối-đa-10-tổng-tối-đa-100) nếu làm thêm.
+
+Lệnh dự đoán và các lượt chạy thí nghiệm được ghi vào `results/runs.csv` (thời điểm, lệnh, commit git, kết quả). Coach dùng file này để xem thứ tự bạn đã chạy.
 
 ## Bản đồ thư mục
 
 ```text
-av/
+src/av/
   av_lab/
     solution.py      TODO 1–7 và 2 bonus (file bạn sửa)
     scaffold.py      nhận thức xe khác, lệnh tốc độ có giới hạn jerk (given)
@@ -242,14 +264,13 @@ av/
   run_lab.py         chạy thí nghiệm, ghi results.json và results/*.csv (given)
   tests/test_todos.py
   verify.py          kiểm bài trước khi nộp (given)
-  report_template.md
   LICENSE, NOTICE    giấy phép và ghi công AV-SIM
 ```
 
 ## Nguồn
 
 - AI20K-AV-SIM, tác giả anh Nguyễn Mậu Dũng, MIT licence, commit `e1486df`. Xem [NOTICE](NOTICE).
-- Coulter 1992 (pure pursuit); Thrun và cộng sự 2006 (Stanley); Snider 2009 (so sánh các luật lái); Werling và cộng sự 2010 (đa thức bậc 5 trong hệ Frenet); Ames và cộng sự 2017, 2019 (CBF-QP); Janner 2022, Chi 2023, Yang 2024, Zheng 2025 (diffusion planner). Danh mục đầy đủ trong [READING.md](../READING.md).
+- Coulter 1992 (pure pursuit); Thrun và cộng sự 2006 (Stanley); Snider 2009 (so sánh các luật lái); Werling và cộng sự 2010 (đa thức bậc 5 trong hệ Frenet); Ames và cộng sự 2017, 2019 (CBF-QP); Janner 2022, Chi 2023, Yang 2024, Zheng 2025 (diffusion planner). Danh mục đầy đủ trong [READING.md](../../docs/READING.md).
 
 ## Góp ý bài lab (30 giây)
 

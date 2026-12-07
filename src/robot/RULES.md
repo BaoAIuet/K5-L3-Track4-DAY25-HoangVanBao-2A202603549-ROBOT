@@ -1,6 +1,6 @@
 # Quy tắc Day 25 · K5 L3L4 · Track 4 · Nhánh Robot
 
-Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../RULES.md). Dưới đây là phần riêng của nhánh Robot.
+Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../../RULES.md). Dưới đây là phần riêng của nhánh Robot.
 
 ## Bài cá nhân và kết quả thực nghiệm
 
@@ -9,7 +9,7 @@ Quy tắc chung cho cả hai nhánh nằm ở [../RULES.md](../RULES.md). Dướ
 - Muốn thử thêm (ví dụ `v_ref` 0,8 m/s, góc hành lang gắt hơn) thì gọi `robot_lab.experiments.run_matrix` / `phase_map` hoặc `solution.navigate` trong một script riêng, ghi lệnh và số vào báo cáo, ghi rõ đây là thí nghiệm thêm.
 - Dự đoán ghi bằng `run_all.py predict` trước khi chạy thí nghiệm. Không xoá hay viết lại `results.json` để đổi dự đoán.
 - Cấu hình được chọn trên seed tuning, báo số trên seed eval. Chạy lại `matrix` hay `phase` sau khi đã xem kết quả eval thì phải ghi lý do trong báo cáo. `results/runs.csv` lưu thứ tự các lệnh.
-- `verify.py` kiểm `results.json`, `results/*.csv` và `results/runs.csv` với nhau và với `solution.py` hiện tại (qua mã hash). Sửa `solution.py` sau khi chạy thì phải chạy lại các lệnh đã chạy. Không sửa tay, xoá hay chép đè các file kết quả. Khi chấm, coach chạy lại bài của bạn trong một starter sạch.
+- `verify.py` kiểm `results.json`, `results/*.csv` và `results/runs.csv` với nhau và với `solution.py` hiện tại (qua mã hash). Nếu sửa `solution.py` sau khi có kết quả, [tạo lại kết quả bằng lệnh trong hướng dẫn nộp](SUBMISSION.md#chạy-lại-sau-khi-sửa-code). Không sửa tay, xoá hay chép đè các file kết quả. Khi chấm, coach chạy lại bài của bạn trong một starter sạch.
 - RRT* chỉ được dùng `rng` truyền vào, không dùng `np.random` toàn cục hay `random`, để `verify.py --rerun` ra cùng kết quả.
 
 ## Mô phỏng

@@ -24,6 +24,7 @@ import json
 import math
 import re
 import subprocess
+import os
 import sys
 import time
 from pathlib import Path
@@ -102,6 +103,10 @@ def seeds_for(mssv: str) -> dict:
     return {"tuning": [student_seed(DAY, f"{mssv}-T{i}", CODE) for i in range(N_TUNE)],
             "eval": [student_seed(DAY, f"{mssv}-E{i}", CODE) for i in range(N_EVAL)],
             "parking": [student_seed(DAY, f"{mssv}-P{i}", CODE) for i in range(N_PARK)]}
+
+
+def normalize_eval_code(code: str) -> str:
+    return code.strip().upper()
 
 
 def shared_seeds(eval_code: str) -> list:
@@ -430,7 +435,7 @@ def cmd_tier(a):
         sys.exit("Chạy `tune` trước: mức thử thách dùng tham số đã chọn trên seed tuning.")
     if not (0 < a.v_set <= SPEED_LIMIT):
         sys.exit(f"--v-set phải trong (0, {SPEED_LIMIT}] m/s")
-    code = a.eval_code.strip().upper()
+    code = normalize_eval_code(a.eval_code)
     best = res["tune"]["best"]
     rows = [clean(episode("controller", s, 0.0, v_set=a.v_set, **best)) for s in shared_seeds(code)]
     name, bonus, med, gates = tier_of(rows)
@@ -476,4 +481,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if os.name == "nt":
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     main()

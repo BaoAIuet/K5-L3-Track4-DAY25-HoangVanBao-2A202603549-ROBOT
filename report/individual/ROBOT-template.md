@@ -4,7 +4,7 @@
 - MSSV: <điền MSSV>
 - Repo: <điền link GitHub>
 
-Mọi số trong báo cáo lấy từ `results.json` và `results/*.csv`. Mọi kết quả là mô phỏng numpy 2D của lab. Khi so sánh hay xếp hạng, ghi rõ **metric** (tỉ lệ tới đích, thời gian TB, CTE rms, khoảng hở nhỏ nhất...) và **điều kiện** (`v_ref` m/s, `l_d` m, bề rộng hành lang m).
+Lấy số đo từ `results.json` và `results/*.csv`. Với phép tính tay, ghi công thức và tham số đã dùng. Mọi kết quả là mô phỏng numpy 2D của lab. Khi so sánh hay xếp hạng, ghi rõ **metric** (tỉ lệ tới đích, thời gian TB, CTE rms, khoảng hở nhỏ nhất...) và **điều kiện** (`v_ref` m/s, `l_d` m, bề rộng hành lang m).
 
 ## 0. Dự đoán so với kết quả
 
@@ -20,6 +20,8 @@ Mọi số trong báo cáo lấy từ `results.json` và `results/*.csv`. Mọi 
 - Một vật cản điểm sau khi làm phồng 0,25 m trên lưới 0,05 m chiếm <điền phép tính và số ô> ô.
 
 ## 2. Planner × controller (TN A)
+
+Ghi ít nhất hai chỉ số eval trong số thời gian tới đích trung bình, CTE rms trung vị và khoảng hở nhỏ nhất từ `matrix.summary_eval`. Chép số gốc hoặc làm tròn đến 2 hay 3 chữ số thập phân. Nếu có ít hơn hai chỉ số, ghi tất cả số đo hiện có và số lượt tới đích dạng `X/5`. Điền “không có số đo” cùng lý do ở các mục không đo được, chẳng hạn `0/5` lượt tới đích vì cả 5 lượt đều `no_path`.
 
 Seed tuning, `v_ref` = 0,6 m/s. Mỗi ô: tới đích / va chạm (trên 5), thời gian TB của lượt tới đích (s).
 
@@ -60,7 +62,9 @@ Seed tuning, đường tham chiếu = tâm hành lang, `v_ref` = 0,6 m/s. Mỗi 
 
 Thảo luận diffusion planner: <điền 2–4 câu: planner học từ dữ liệu vẫn đưa đường cho controller bám, vậy kết quả TN A và TN B có thay đổi không?>
 
-## 5. Bonus (xoá mục này nếu không làm)
+## 5. Bonus
+
+Chỉ giữ và điền các dòng bonus bạn đã làm. Xóa cả mục này nếu bỏ qua bonus.
 
 - Bản đồ tự dựng + lập lại kế hoạch: <điền tỉ lệ tới đích ở nhiễu 0 / 0,02 / 0,05 / 0,1 m, so với TN A ở cùng `l_d` 0,6 m và `v_ref` 0,6 m/s>.
 - Phân tích một lượt hỏng: <điền seed, mức nhiễu, `status`, khoảng hở nhỏ nhất, `n_replans`, và giả thuyết nguyên nhân>.

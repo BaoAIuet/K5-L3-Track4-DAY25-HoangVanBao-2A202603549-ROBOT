@@ -1,12 +1,12 @@
 # Quy tắc chung Day 25 · K5 L3L4 · Track 4
 
-Áp dụng cho cả hai nhánh. Mỗi nhánh có thêm quy tắc riêng trong `robot/RULES.md` hoặc `av/RULES.md`.
+Áp dụng cho cả hai nhánh. Mỗi nhánh có thêm quy tắc riêng trong `src/robot/RULES.md` hoặc `src/av/RULES.md`.
 
 ## Bài cá nhân
 
-- Mỗi học viên nộp một repo riêng, cho **một** nhánh. Code TODO, kết quả và báo cáo là của bạn.
+- Mỗi học viên nộp URL một fork Public riêng trên LMS, cho **một** nhánh. Code TODO, kết quả và báo cáo là của bạn.
 - Seed của bạn sinh từ MSSV (`--mssv`). Chạy bằng MSSV của người khác là nộp bài của người khác.
-- Mọi số trong báo cáo phải lấy từ file kết quả do code nộp sinh ra. Không sửa tay file kết quả.
+- Lấy số đo thực nghiệm từ file kết quả do code nộp sinh ra. Với phép tính tay, ghi công thức và tham số đã dùng. Không sửa tay file kết quả.
 - Không sửa hay xoá test. Không sửa `verify.py` hay các file ghi "given" (`experiments.py`, `world.py`, `delay.py`, `scaffold.py`, gói `avsim/`). Không đổi lưới quét bắt buộc.
 
 ## Chọn và báo cáo
@@ -27,4 +27,4 @@ Làm theo thông báo của Key Coach cho Day 25 về phạm vi dùng AI và m�
 
 - Lab này chỉ dùng dữ liệu mô phỏng, không cần và không được thêm dữ liệu thật vào repo.
 - Không commit token, mật khẩu hay khoá API.
-- `.gitignore` đã chặn `.venv/`, cache và ảnh ngoài `guide/`. Không xoá các dòng đó.
+- `.gitignore` đã chặn `.venv/`, `.env`, cache và ảnh ngoài `docs/guide/`. Không xoá các dòng đó.

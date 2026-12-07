@@ -21,10 +21,10 @@ Thang 100 điểm, bonus tối đa +10, tổng điểm tối đa 100.
 | | 8 | `python verify.py --rerun` không có mục FAIL | đầu ra `verify.py` |
 | | 4 | `results/runs.csv` cho thấy quy trình: dự đoán → chạy, không chạy lại thí nghiệm sau khi đã xem kết quả eval mà không ghi lý do | `results/runs.csv` |
 | | 3 | Repo đủ file theo [SUBMISSION.md](SUBMISSION.md), không có file thừa (`.venv/`, ảnh lớn, dữ liệu ngoài) | danh sách file trên GitHub |
-| **Báo cáo** | 40 | | `report.md` |
+| **Báo cáo** | 40 | | `report/individual/<MSSV>_<HoTen>.md` |
 | | 4 | Tay máy và lưới: số điểm với tới được, sai số FK, số ô của một vật cản điểm sau khi làm phồng, có phép tính | mục 1 |
 | | 8 | Dự đoán A và B (4 điểm mỗi dự đoán) ghi **trước** khi chạy, có cơ chế. Báo cáo đối chiếu với kết quả và giải thích chỗ sai. Đoán sai mà giải thích đúng vẫn đủ điểm | `predictions` trong `results.json`, mục 0 |
-| | 8 | TN A: bảng planner × `l_d`, cặp chọn và số eval, so thời gian lập kế hoạch, cơ chế của các lượt va chạm (dựa trên ít nhất một số đo, ví dụ khoảng hở hay độ cong) | mục 2 |
+| | 8 | TN A: bảng planner × `l_d`, cặp chọn và số eval, so thời gian lập kế hoạch, cơ chế của các lượt va chạm (dựa trên ít nhất một số đo, ví dụ khoảng hở hay độ cong). Nếu thiếu số đo eval, ghi số lượt tới đích, số đo hiện có và lý do theo mẫu báo cáo | mục 2 |
 | | 10 | TN B (câu hỏi mở): mô tả ranh giới bằng quan hệ gần đúng giữa `l_d` và `W` (3), giải thích bằng hình học có ít nhất một phép tính (4), nêu một trường hợp quan hệ đó có thể sai và cách kiểm (3). Chấm theo lập luận và bằng chứng, không theo một đáp án định sẵn | mục 3 |
 | | 6 | Mọi câu so sánh hay xếp hạng nêu **metric** và **điều kiện** (`v_ref`, `l_d`, bề rộng). Mỗi câu thiếu một trong hai bị trừ 1 điểm, tối đa trừ 6 | toàn bộ báo cáo |
 | | 4 | Ba giới hạn cụ thể của kết luận, có câu trả lời thảo luận diffusion planner | mục 4 |
@@ -40,10 +40,12 @@ Coach có thể hỏi 2–3 câu trong buổi hoặc sau buổi, ví dụ: "Ch�
 | Ranh giới với đường A* | +3 | `phase --astar` có trong `results.json`, báo cáo so ranh giới khi bám tâm hành lang và khi bám đường A* ở cùng `v_ref` |
 | Trình bày | +2 | Ít nhất một biểu đồ vẽ từ `results/*.csv`, có nhãn trục, đơn vị, chú thích |
 
+Điểm cuối bằng điểm bắt buộc cộng bonus, tối đa 100 điểm. Áp dụng trần 60 nếu có vi phạm ở mục dưới.
+
 ## Trần điểm
 
 Bài bị giới hạn ở **60 điểm** nếu một trong các điều sau xảy ra:
 
-1. Số trong báo cáo không khớp với `results.json` hoặc với lần chạy lại của `verify.py --rerun`.
+1. Số đo thực nghiệm trong báo cáo không khớp với `results.json` hoặc với lần chạy lại của `verify.py --rerun`.
 2. Cấu hình được chọn bằng seed eval (ví dụ sửa `run_all.py` để chọn trên seed eval, hoặc chạy lại thí nghiệm nhiều lần cho tới khi eval đẹp mà báo cáo không nói rõ).
 3. Sửa tay `results.json` hay `results/*.csv`, sửa hoặc xoá test, sửa `verify.py`, `run_all.py`, `robot_lab/world.py` hay `robot_lab/experiments.py`.

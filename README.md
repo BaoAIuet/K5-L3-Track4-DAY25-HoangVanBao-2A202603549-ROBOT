@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
+  <img src="docs/guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
 </p>
 
 <p align="center">
@@ -24,8 +24,8 @@ Cả hai nhánh chạy offline trên CPU laptop, chỉ cần `numpy` và `pytest
 
 | Nhánh Robot · A* + pure pursuit, IK | Nhánh AV · xe trên cao tốc AI20K-AV-SIM |
 |---|---|
-| <img src="guide/assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D quét LiDAR, đi theo đường A* bằng pure pursuit tới ô đích xanh" width="420"> | <img src="guide/assets/avsim-cutin.gif" alt="AV-SIM camera bám theo: xe phía trước chen vào làn, khoảng cách tụt còn 1,8 m" width="420"> |
-| <img src="guide/assets/robot-arm-ik.gif" alt="Tay Franka Panda trong MuJoCo 3D dùng động học ngược bám waypoint, gắp khối đỏ đặt vào ô xanh" width="420"> | <img src="guide/assets/avsim-truck.png" alt="Trình xem AV-SIM camera bám theo: xe tải dừng giữa làn ở khúc cua" width="420"> |
+| <img src="docs/guide/assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D quét LiDAR, đi theo đường A* bằng pure pursuit tới ô đích xanh" width="420"> | <img src="docs/guide/assets/avsim-cutin.gif" alt="AV-SIM camera bám theo: xe phía trước chen vào làn, khoảng cách tụt còn 1,8 m" width="420"> |
+| <img src="docs/guide/assets/robot-arm-ik.gif" alt="Tay Franka Panda trong MuJoCo 3D dùng động học ngược bám waypoint, gắp khối đỏ đặt vào ô xanh" width="420"> | <img src="docs/guide/assets/avsim-truck.png" alt="Trình xem AV-SIM camera bám theo: xe tải dừng giữa làn ở khúc cua" width="420"> |
 | Cùng thuật toán bạn viết, chạy trên robot 3D: A* trên lưới làm phồng, pure pursuit, LiDAR 90 tia (tua nhanh 4×); tay 7 khớp bám waypoint bằng IK | Đường cao tốc có xe khác chen làn và một xe tải dừng ở khúc cua. Xe chở LiDAR, bạn viết luật lái |
 
 Clip robot quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-resources` của Track 4; bài lab nhánh Robot chạy bản numpy 2D (robot vi sai, tay 2 khâu) cùng thuật toán. Ảnh và clip AV quay từ trình xem của AI20K-AV-SIM (tác giả: anh Mậu Dũng). Mọi hình là **mô phỏng**, chỉ minh hoạ cảnh, không phải kết quả thí nghiệm.
@@ -34,14 +34,14 @@ Clip robot quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-re
 
 | | Nhánh Robot · robot vi sai trong phòng 2D | Nhánh AV · xe trên cao tốc AI20K-AV-SIM |
 |---|---|---|
-| Thư mục | [`robot/`](robot/README.md) | [`av/`](av/README.md) |
+| Thư mục | [`src/robot/`](src/robot/README.md) | [`src/av/`](src/av/README.md) |
 | Nội dung | IK/FK tay 2 khâu, lưới chiếm chỗ từ LiDAR, A*, RRT*, làm mượt đường, pure pursuit cho robot vi sai | Mô hình xe đạp, A* đỗ xe, đổi làn bằng đa thức bậc 5, PID, pure pursuit, Stanley, controller cao tốc đầy đủ có xe khác |
 | Thí nghiệm chính | A. Ma trận planner × look-ahead. B. Bản đồ pha look-ahead × độ rộng hành lang (**câu hỏi mở**) | A. Trễ actuator 0–0,3 s × luật lái × tốc độ. B. Controller chỉnh ở trễ 0,1 s rồi báo ở mọi mức trễ. C. Đỗ xe |
 | Số TODO | 7 (10 khối code) | 7 (13 khối code) |
 | Bonus | Tự dựng bản đồ từ LiDAR có nhiễu, lập lại kế hoạch khi gặp vật cản | MPC, safety filter, các mức thử thách (Challenge, Boss, Boss++, Thách thức mở) của anh Dũng |
-| Nguồn mã | Mô phỏng numpy viết riêng cho lab | AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT licence, xem [`av/NOTICE`](av/NOTICE) |
-| Rubric | 100: 30 TODO qua test · 15 thí nghiệm · 15 tái lập và quy trình · 40 báo cáo, bonus +10 (tối đa 100) | 100: 35 hiệu quả · 20 dự đoán · 20 chẩn đoán · 15 bảo vệ miệng · 10 tái lập, bonus tối đa 110 |
-| Tên repo nộp | `K5-L3L4-Track4-DAY25-HoVaTen-MSSV-Robot` | `K5-L3L4-Track4-DAY25-HoVaTen-MSSV-AV` |
+| Nguồn mã | Mô phỏng numpy viết riêng cho lab | AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT licence, xem [`src/av/NOTICE`](src/av/NOTICE) |
+| Rubric | 100: 30 TODO qua test · 15 thí nghiệm · 15 tái lập và quy trình · 40 báo cáo, bonus +10 (tối đa 100) | 100: 35 hiệu quả · 20 dự đoán · 20 chẩn đoán · 15 bảo vệ miệng · 10 tái lập, bonus +10 (tối đa 100) |
+| Tên repo nộp | `K5-<Level>-Track4-DAY25-HoVaTen-MSSV-ROBOT` | `K5-<Level>-Track4-DAY25-HoVaTen-MSSV-AV` |
 
 Gợi ý chọn:
 
@@ -54,13 +54,15 @@ Không nhánh nào dễ hơn hẳn.
 
 ## Bắt đầu
 
-```bash
-git clone <link repo đề do Key Coach gửi>
-cd K5-L3L4-Track4-Day25-Planning-Control
-cd robot      # hoặc: cd av
-```
+1. Fork [repo đề Day 25](https://github.com/VinUni-AI20k/K5-L3L4-Track4-Day25-Planning-Control), để fork **Public** và đặt tên theo [mẫu của nhánh bạn chọn](SUBMISSION.md#tên-repo). Thay `<Level>` bằng `L3` hoặc `L4` theo lớp của bạn.
+2. Clone từ URL HTTPS của fork. Thay `TAI_KHOAN` và `TEN_FORK` bằng tài khoản và tên fork đã đặt.
 
-Sau đó làm theo README của nhánh. **Mọi lệnh chạy từ bên trong thư mục nhánh**, venv cũng tạo trong thư mục đó. Hướng dẫn trực quan (mở bằng trình duyệt, chạy cả khi offline): [guide/index.html](guide/index.html).
+   ```sh
+   git clone https://github.com/TAI_KHOAN/TEN_FORK.git
+   cd TEN_FORK
+   ```
+
+3. Từ thư mục gốc fork, mở [hướng dẫn Robot](src/robot/README.md#bước-0--cài-đặt-10-phút) hoặc [hướng dẫn AV](src/av/README.md#bước-0--cài-đặt-10-phút) để vào thư mục nhánh và cài môi trường. Có thể mở [guide HTML](docs/guide/index.html) bằng trình duyệt ngay trên máy.
 
 ## Lịch buổi học (3 giờ)
 
@@ -70,9 +72,10 @@ Sau đó làm theo README của nhánh. **Mọi lệnh chạy từ bên trong th
 flowchart LR
     S["0:00 Cài đặt<br/>check"] --> K["0:10 Tay 2 khâu + lưới<br/>TODO 1–2"]
     K --> P["0:40 A*, RRT*, làm mượt<br/>TODO 3–5"]
-    P --> C["1:20 Bám đường<br/>TODO 6–7"]
-    C --> E["1:50 Ma trận + bản đồ pha<br/>run_all.py all"]
-    E --> D["2:15 Thảo luận 10′<br/>diffusion planner"]
+    P --> C["1:25 Bám đường<br/>TODO 6–7"]
+    C --> A["TN A · Ma trận<br/>predict A → matrix"]
+    A --> B["2:00 TN B · Bản đồ pha<br/>predict B → phase"]
+    B --> D["2:15 Thảo luận 10′<br/>diffusion planner"]
     D --> R["2:25 Báo cáo<br/>verify.py --rerun"]
 ```
 
@@ -87,18 +90,18 @@ flowchart LR
     D --> R["2:25 Báo cáo<br/>verify.py --rerun"]
 ```
 
-Chi tiết từng chặng và điểm tự kiểm: [robot/CHECKPOINTS.md](robot/CHECKPOINTS.md) · [av/CHECKPOINTS.md](av/CHECKPOINTS.md).
+Xem [checkpoint của nhánh bạn chọn](CHECKPOINTS.md).
 
 ## Tài liệu từng nhánh
 
 | | Robot | AV |
 |---|---|---|
-| Hướng dẫn | [README](robot/README.md) | [README](av/README.md) |
-| Checkpoint 3 giờ | [CHECKPOINTS](robot/CHECKPOINTS.md) | [CHECKPOINTS](av/CHECKPOINTS.md) |
-| Rubric | [RUBRIC](robot/RUBRIC.md) | [RUBRIC](av/RUBRIC.md) |
-| Nộp bài | [SUBMISSION](robot/SUBMISSION.md) | [SUBMISSION](av/SUBMISSION.md) |
-| Quy tắc riêng | [RULES](robot/RULES.md) | [RULES](av/RULES.md) |
-| Đọc thêm (không code) | [READING](READING.md): diffusion planner, CBF-QP safety filter | |
+| Hướng dẫn | [README](src/robot/README.md) | [README](src/av/README.md) |
+| Checkpoint 3 giờ | [CHECKPOINTS](src/robot/CHECKPOINTS.md) | [CHECKPOINTS](src/av/CHECKPOINTS.md) |
+| Rubric | [RUBRIC](src/robot/RUBRIC.md) | [RUBRIC](src/av/RUBRIC.md) |
+| Nộp bài | [SUBMISSION](src/robot/SUBMISSION.md) | [SUBMISSION](src/av/SUBMISSION.md) |
+| Quy tắc riêng | [RULES](src/robot/RULES.md) | [RULES](src/av/RULES.md) |
+| Đọc thêm (không code) | [READING](docs/READING.md): diffusion planner, CBF-QP safety filter | |
 
 ## Luật chơi
 
@@ -108,30 +111,25 @@ Bản đầy đủ: [quy tắc chung](RULES.md) và quy tắc riêng của nhán
 > - **Seed cá nhân theo MSSV.** Mọi lệnh chạy thí nghiệm nhận `--mssv`. Seed tuning và seed eval sinh từ MSSV của bạn, nên bài của mỗi người khác nhau.
 > - **Chọn trên seed tuning, báo trên seed eval.** Dùng seed eval để chọn tham số thì số đo lạc quan hơn thực tế, và bài bị giới hạn ở 60 điểm.
 > - **Mọi xếp hạng phải ghi rõ theo metric nào và ở tốc độ (hoặc mức trễ) nào.** Câu "Stanley tốt hơn" thiếu cả hai, nên không được tính điểm.
-> - **Mọi số trong báo cáo lấy từ file kết quả do code nộp sinh ra.** Không sửa tay file kết quả, không sửa hay xoá test, không sửa `verify.py` hay các file ghi "given", không đổi lưới quét bắt buộc.
+> - **Lấy số đo thực nghiệm từ file kết quả do code nộp sinh ra.** Với phép tính tay, ghi công thức và tham số đã dùng. Không sửa tay file kết quả, không sửa hay xoá test, không sửa `verify.py` hay các file ghi "given", không đổi lưới quét bắt buộc.
 > - Không commit token, mật khẩu hay khoá API.
 
 ## Nộp bài
 
-Chỉ nộp **một** nhánh. Trong nhánh đã chọn, chạy `python verify.py --rerun` rồi làm theo SUBMISSION của nhánh đó. Hạn mặc định là **23:59 ngày 11/12/2026 (UTC+7)**, trừ khi Key Coach thông báo mốc khác.
+Chỉ nộp **một** nhánh. Theo [hướng dẫn nộp](SUBMISSION.md) để kiểm tệp, commit từ gốc fork và nộp URL fork Public trên LMS.
 
 ## Bản đồ repo
 
 ```text
-README.md             trang này
-RULES.md              quy tắc chung cho cả hai nhánh
-READING.md            đọc thêm 10 phút: diffusion planner, CBF-QP (không code, không chấm điểm riêng)
-robot/                nhánh Robot (mô phỏng numpy viết riêng cho lab)
-  robot_lab/          solution.py (TODO 1–7, bonus) · world.py (mô phỏng, given) · experiments.py (given)
-  run_all.py          check · matrix · phase · noise · all
-  tests/test_todos.py chạy bằng: python -m pytest -q
-  verify.py           kiểm bài trước khi nộp;  report_template.md  mẫu báo cáo
-av/                   nhánh xe tự hành
-  avsim/              AI20K-AV-SIM của anh Mậu Dũng (MIT), giữ nguyên, không sửa
-  av_lab/             solution.py (TODO 1–7, bonus) · scaffold.py · delay.py (bọc trễ actuator) · experiments.py
-  run_lab.py          check · predict · park · sweep-delay · tune · eval · tier · all
-  tests/test_todos.py chạy bằng: python -m pytest -q
-  verify.py           kiểm bài trước khi nộp;  report_template.md  mẫu báo cáo
+README.md              trang này
+CHECKPOINTS.md         các mốc thực hành của hai nhánh
+RUBRIC.md              tiêu chí chấm
+RULES.md               quy tắc chung
+SUBMISSION.md          tên fork, các tệp cần nộp và hạn nộp
+src/av/                nhánh AV, làm TODO trong av_lab/solution.py
+src/robot/             nhánh Robot, làm TODO trong robot_lab/solution.py
+report/individual/     mẫu báo cáo AV và Robot
+docs/                  guide HTML và bài đọc thảo luận
 ```
 
 <details>
@@ -139,20 +137,20 @@ av/                   nhánh xe tự hành
 
 | Triệu chứng | Nguyên nhân | Cách gỡ |
 |---|---|---|
-| `No such file or directory: requirements.txt` | chạy ở thư mục gốc | `cd robot` hoặc `cd av` trước |
+| `No such file or directory: requirements.txt` | chạy ở thư mục gốc | `cd src/robot` hoặc `cd src/av` trước |
 | PowerShell chặn `Activate.ps1` | chính sách chạy script của Windows | dùng thẳng `.\.venv\Scripts\python.exe` thay cho `python` |
 | Test TODO báo `NotImplementedError` | chưa làm TODO đó | bình thường trên starter, làm xong TODO thì test chuyển PASS |
-| `ModuleNotFoundError: robot_lab` / `av_lab` / `avsim` | chạy script từ sai thư mục | mọi lệnh chạy từ trong `robot/` hoặc `av/` |
-| `run_lab.py` báo thiếu dự đoán | chưa ghi dự đoán trước khi chạy thí nghiệm | `python run_lab.py predict A "..."` rồi chạy lại |
-| `verify.py` báo kết quả không khớp | sửa code nhưng chưa chạy lại | chạy lại thí nghiệm, rồi `python verify.py --rerun` |
+| `ModuleNotFoundError: robot_lab` / `av_lab` / `avsim` | chạy script từ sai thư mục | mọi lệnh chạy từ trong `src/robot/` hoặc `src/av/` |
+| Báo thiếu dự đoán | chưa ghi dự đoán cho thí nghiệm sắp chạy | Ghi `predict` cho đúng thí nghiệm theo [hướng dẫn AV](src/av/README.md#lệnh-tóm-tắt) hoặc [hướng dẫn Robot](src/robot/README.md#lệnh-tóm-tắt), rồi chạy thí nghiệm đó. |
+| `verify.py` báo `solution_sha` lệch | code đã đổi sau khi sinh kết quả | Tạo lại kết quả bằng [hướng dẫn AV](src/av/README.md#chạy-lại-thí-nghiệm) hoặc [hướng dẫn Robot](src/robot/SUBMISSION.md#chạy-lại-sau-khi-sửa-code), rồi kiểm lại theo hướng dẫn nộp của nhánh. |
 | Xe AV không hoàn thành ở một số mức trễ | nếu mọi test đều PASS thì có thể không phải lỗi code, mà là hiện tượng bài muốn bạn đo | ghi vào báo cáo kèm số đo và cơ chế bạn đề xuất |
 
 </details>
 
 ## Ghi công
 
-- **Nhánh AV:** gói `av/avsim/` lấy nguyên từ **AI20K-AV-SIM (tác giả: anh Nguyễn Mậu Dũng)**, MIT licence, "Copyright (c) 2026 av-sim contributors", commit `e1486df`. Xem [`av/LICENSE`](av/LICENSE) và [`av/NOTICE`](av/NOTICE). Cấu trúc rubric 35/20/20/15/10 và các mức thử thách bonus cũng lấy từ lab Ngày 10 của anh Dũng. Trễ actuator được bọc bên ngoài (`av_lab/delay.py`), không sửa AV-SIM.
-- **Nhánh Robot:** mô phỏng robot vi sai, LiDAR 2D và tay 2 khâu (`robot/robot_lab/world.py`) viết riêng cho lab bằng numpy. Clip quay từ repo mô phỏng robot `track4-sim-resources` của Track 4, do **Trần Đình Minh Vương (CAIR, lead mảng làm dữ liệu cho Imitation learning from Demonstrations)** phát triển. Quy tắc seed cá nhân giống `avsim.seeds.student_seed`.
+- **Nhánh AV:** gói `src/av/avsim/` lấy nguyên từ **AI20K-AV-SIM (tác giả: anh Nguyễn Mậu Dũng)**, MIT licence, "Copyright (c) 2026 av-sim contributors", commit `e1486df`. Xem [`src/av/LICENSE`](src/av/LICENSE) và [`src/av/NOTICE`](src/av/NOTICE). Cấu trúc rubric 35/20/20/15/10 và các mức thử thách bonus cũng lấy từ lab Ngày 10 của anh Dũng. Trễ actuator được bọc bên ngoài (`av_lab/delay.py`), không sửa AV-SIM.
+- **Nhánh Robot:** mô phỏng robot vi sai, LiDAR 2D và tay 2 khâu (`src/robot/robot_lab/world.py`) viết riêng cho lab bằng numpy. Clip quay từ repo mô phỏng robot `track4-sim-resources` của Track 4, do **Trần Đình Minh Vương (CAIR, lead mảng làm dữ liệu cho Imitation learning from Demonstrations)** phát triển. Quy tắc seed cá nhân giống `avsim.seeds.student_seed`.
 
 VinUniversity · AI20K · Track 4.
 

@@ -24,6 +24,7 @@ import json
 import math
 import re
 import subprocess
+import os
 import sys
 import time
 from pathlib import Path
@@ -385,4 +386,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if os.name == "nt":
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     main()
