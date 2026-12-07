@@ -5,24 +5,24 @@ Chạy mọi lệnh từ bên trong `robot/`, trong `.venv` của lab. Lệnh ch
 ## 0:00–0:10 · Cài đặt
 
 - Tạo `.venv`, cài `requirements.txt`.
-- `python run_all.py check --mssv <MSSV>` in phiên bản Python, numpy và seed của bạn. Mọi TODO báo `chưa làm` là trạng thái đúng của bản đề.
+- `python run_all.py check --mssv <MSSV>` in phiên bản Python, numpy và seed của bạn. Mọi TODO có nhãn `[todo]` là trạng thái đúng của bản đề.
 - `python -m pytest -q`: test TODO báo `NotImplementedError`, test bonus `skip`.
 
 ## 0:10–0:40 · Tay máy và lưới · TODO 1–2
 
-- `pytest -k todo1` PASS. `python run_all.py arm` báo `ok`.
+- `python -m pytest -k todo1` PASS. `python run_all.py arm --mssv 2xxxxxxx` báo `ok`.
 - Tính tay được số nghiệm IK của điểm `(0,5; 0,2)` và vì sao hai nghiệm có `q2` trái dấu.
-- `pytest -k todo2` PASS. Tính được số ô một vật cản điểm chiếm khi làm phồng 0,25 m trên lưới 0,05 m.
+- `python -m pytest -k todo2` PASS. Tính được số ô một vật cản điểm chiếm khi làm phồng 0,25 m trên lưới 0,05 m.
 
 ## 0:40–1:25 · A*, RRT*, làm mượt · TODO 3–5
 
-- `pytest -k "todo3 or todo4 or todo5"` PASS.
+- `python -m pytest -k "todo3 or todo4 or todo5"` PASS.
 - Giải thích được vì sao A* không được đi chéo khi một trong hai ô bên cạnh bị chặn.
 - Chỉ ra được hai dòng làm RRT* khác RRT: chọn cha và nối lại.
 
 ## 1:25–2:00 · Pure pursuit, vòng kín · TODO 6–7 · TN A
 
-- `pytest -k "todo6 or todo7"` PASS. `python -m pytest -q`: mọi test TODO PASS.
+- `python -m pytest -k "todo6 or todo7"` PASS. `python -m pytest -q`: mọi test TODO PASS.
 - Đã ghi `predict A` có cơ chế, đã chạy `matrix`. Có `results/matrix.csv` với 60 dòng tuning và 5 dòng eval.
 - Đọc được cặp (planner, `l_d`) được chọn và số đo trên seed eval.
 

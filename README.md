@@ -40,8 +40,8 @@ Clip robot quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-re
 | Số TODO | 7 (10 khối code) | 7 (13 khối code) |
 | Bonus | Tự dựng bản đồ từ LiDAR có nhiễu, lập lại kế hoạch khi gặp vật cản | MPC, safety filter, các mức thử thách (Challenge, Boss, Boss++, Thách thức mở) của anh Dũng |
 | Nguồn mã | Mô phỏng numpy viết riêng cho lab | AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT licence, xem [`av/NOTICE`](av/NOTICE) |
-| Rubric | 100: 30 TODO qua test · 15 thí nghiệm · 15 tái lập và quy trình · 40 báo cáo, bonus +10 (tối đa 100) | 100: 35 hiệu quả · 20 dự đoán · 20 chẩn đoán · 15 bảo vệ miệng · 10 tái lập, bonus tối đa 110 |
-| Tên repo nộp | `K5-L3L4-Track4-DAY25-HoVaTen-MSSV-Robot` | `K5-L3L4-Track4-DAY25-HoVaTen-MSSV-AV` |
+| Rubric | 100: 30 TODO qua test · 15 thí nghiệm · 15 tái lập và quy trình · 40 báo cáo, bonus +10 (tối đa 100) | 100: 35 hiệu quả · 20 dự đoán · 20 chẩn đoán · 15 bảo vệ miệng · 10 tái lập, bonus +10 (tối đa 100) |
+| Tên repo nộp | `K5-<Level>-Track4-DAY25-HoVaTen-MSSV-ROBOT` | `K5-<Level>-Track4-DAY25-HoVaTen-MSSV-AV` |
 
 Gợi ý chọn:
 
@@ -54,13 +54,15 @@ Không nhánh nào dễ hơn hẳn.
 
 ## Bắt đầu
 
-```bash
-git clone <link repo đề do Key Coach gửi>
-cd K5-L3L4-Track4-Day25-Planning-Control
-cd robot      # hoặc: cd av
-```
+1. Fork [repo đề Day 25](https://github.com/VinUni-AI20k/K5-L3L4-Track4-Day25-Planning-Control), để fork **Public** và đặt tên theo [mẫu Robot](robot/SUBMISSION.md#tên-repo) hoặc [mẫu AV](av/SUBMISSION.md#tên-repo). Thay `<Level>` bằng `L3` hoặc `L4` theo lớp của bạn.
+2. Clone từ URL HTTPS của fork. Thay `TAI_KHOAN` và `TEN_FORK` bằng tài khoản và tên fork đã đặt.
 
-Sau đó làm theo README của nhánh. **Mọi lệnh chạy từ bên trong thư mục nhánh**, venv cũng tạo trong thư mục đó. Hướng dẫn trực quan (mở bằng trình duyệt, chạy cả khi offline): [guide/index.html](guide/index.html).
+   ```sh
+   git clone https://github.com/TAI_KHOAN/TEN_FORK.git
+   cd TEN_FORK
+   ```
+
+3. Từ thư mục gốc fork, mở [hướng dẫn Robot](robot/README.md#bước-0--cài-đặt-10-phút) hoặc [hướng dẫn AV](av/README.md#bước-0--cài-đặt-10-phút) để vào thư mục nhánh và cài môi trường. Có thể mở [guide HTML](guide/index.html) bằng trình duyệt ngay trên máy.
 
 ## Lịch buổi học (3 giờ)
 
@@ -108,12 +110,12 @@ Bản đầy đủ: [quy tắc chung](RULES.md) và quy tắc riêng của nhán
 > - **Seed cá nhân theo MSSV.** Mọi lệnh chạy thí nghiệm nhận `--mssv`. Seed tuning và seed eval sinh từ MSSV của bạn, nên bài của mỗi người khác nhau.
 > - **Chọn trên seed tuning, báo trên seed eval.** Dùng seed eval để chọn tham số thì số đo lạc quan hơn thực tế, và bài bị giới hạn ở 60 điểm.
 > - **Mọi xếp hạng phải ghi rõ theo metric nào và ở tốc độ (hoặc mức trễ) nào.** Câu "Stanley tốt hơn" thiếu cả hai, nên không được tính điểm.
-> - **Mọi số trong báo cáo lấy từ file kết quả do code nộp sinh ra.** Không sửa tay file kết quả, không sửa hay xoá test, không sửa `verify.py` hay các file ghi "given", không đổi lưới quét bắt buộc.
+> - **Lấy số đo thực nghiệm từ file kết quả do code nộp sinh ra.** Với phép tính tay, ghi công thức và tham số đã dùng. Không sửa tay file kết quả, không sửa hay xoá test, không sửa `verify.py` hay các file ghi "given", không đổi lưới quét bắt buộc.
 > - Không commit token, mật khẩu hay khoá API.
 
 ## Nộp bài
 
-Chỉ nộp **một** nhánh. Trong nhánh đã chọn, chạy `python verify.py --rerun` rồi làm theo SUBMISSION của nhánh đó. Hạn mặc định là **23:59 ngày 11/12/2026 (UTC+7)**, trừ khi Key Coach thông báo mốc khác.
+Chỉ nộp **một** nhánh. Dùng [SUBMISSION Robot](robot/SUBMISSION.md) hoặc [SUBMISSION AV](av/SUBMISSION.md) để chạy bộ kiểm, commit từ gốc fork và nộp URL fork Public lên LMS. Hạn mặc định là **23:59 ngày 11/12/2026 (UTC+7)**, trừ khi Key Coach thông báo mốc khác.
 
 ## Bản đồ repo
 
@@ -143,8 +145,8 @@ av/                   nhánh xe tự hành
 | PowerShell chặn `Activate.ps1` | chính sách chạy script của Windows | dùng thẳng `.\.venv\Scripts\python.exe` thay cho `python` |
 | Test TODO báo `NotImplementedError` | chưa làm TODO đó | bình thường trên starter, làm xong TODO thì test chuyển PASS |
 | `ModuleNotFoundError: robot_lab` / `av_lab` / `avsim` | chạy script từ sai thư mục | mọi lệnh chạy từ trong `robot/` hoặc `av/` |
-| `run_lab.py` báo thiếu dự đoán | chưa ghi dự đoán trước khi chạy thí nghiệm | `python run_lab.py predict A "..."` rồi chạy lại |
-| `verify.py` báo kết quả không khớp | sửa code nhưng chưa chạy lại | chạy lại thí nghiệm, rồi `python verify.py --rerun` |
+| `run_lab.py` báo thiếu dự đoán | chưa ghi dự đoán trước khi chạy thí nghiệm | `python run_lab.py predict A "..." --mssv 2xxxxxxx` rồi chạy lại |
+| `verify.py` báo `solution_sha` lệch | code đã đổi sau khi sinh kết quả | Tạo lại kết quả bằng [hướng dẫn AV](av/README.md#chạy-lại-thí-nghiệm) hoặc [quy tắc Robot](robot/RULES.md#bài-cá-nhân-và-kết-quả-thực-nghiệm), rồi kiểm lại theo hướng dẫn nộp của nhánh. |
 | Xe AV không hoàn thành ở một số mức trễ | nếu mọi test đều PASS thì có thể không phải lỗi code, mà là hiện tượng bài muốn bạn đo | ghi vào báo cáo kèm số đo và cơ chế bạn đề xuất |
 
 </details>

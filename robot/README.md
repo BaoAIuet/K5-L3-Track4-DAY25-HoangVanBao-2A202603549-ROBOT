@@ -50,7 +50,7 @@ Không tải dữ liệu, không cần mạng, không cần ROS. Toàn bộ `pyt
 > - **Ghi dự đoán trước khi chạy.** `run_all.py` không chạy thí nghiệm A hay B khi chưa có dự đoán tương ứng. Dự đoán không sửa được sau khi thí nghiệm đã có kết quả. Đoán sai vẫn được điểm, miễn là bạn giải thích được vì sao sai.
 > - **Chọn trên seed tuning, báo trên seed eval.** Mỗi thí nghiệm chọn cấu hình trên 5 seed tuning rồi chỉ chạy đúng cấu hình đó trên 5 seed eval.
 > - **Mọi câu xếp hạng phải nêu metric và điều kiện.** Ví dụ theo mẫu: "ở `v_ref` 0,6 m/s, `l_d` `<...>` m, `<planner X>` tới đích .../5 với thời gian TB ... s, còn `<planner Y>` ...". Câu "planner X tốt hơn planner Y" không có hai thứ đó nên không được điểm.
-> - Mọi số trong báo cáo lấy từ `results.json` và `results/*.csv` do code của bạn sinh ra. Mọi kết quả là **mô phỏng**, không suy ra cho robot thật.
+> - Lấy số đo thực nghiệm từ `results.json` và `results/*.csv` do code của bạn sinh ra. Với phép tính tay, ghi công thức và tham số đã dùng. Mọi kết quả là **mô phỏng**, không suy ra cho robot thật.
 
 > Đây là tài liệu hỗ trợ học tập của Track 4. Các ngưỡng là khuyến nghị cho buổi lab, không phải yêu cầu đánh giá chính thức của chương trình.
 
@@ -70,7 +70,7 @@ Mốc tự kiểm từng chặng nằm trong [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Bước 0 · Cài đặt (10 phút)
 
-Mọi lệnh chạy **từ bên trong `robot/`**.
+Fork và clone theo [Bước 0 ở README gốc](../README.md#bắt-đầu). Từ gốc fork, chạy khối cài đặt theo hệ điều hành. Sau khi cài xong, chạy các lệnh Python của bài bên trong `robot/`.
 
 ### Bash trên macOS hoặc Linux
 
@@ -91,7 +91,9 @@ py -m venv .venv
 .\.venv\Scripts\python.exe run_all.py check --mssv 2xxxxxxx
 ```
 
-`check` in phiên bản Python, numpy, seed của bạn và từng TODO đã chạy được hay chưa. Trên bản đề, mọi TODO báo `chưa làm` là đúng. Thay `2xxxxxxx` bằng MSSV của bạn. **Dùng cùng một MSSV cho mọi lệnh**, vì seed của bạn sinh từ MSSV.
+Trên PowerShell, dùng `.\.venv\Scripts\python.exe` thay cho `python` ở các lệnh tiếp theo nếu bạn chưa kích hoạt môi trường. Nếu đầu ra tiếng Việt lỗi khi lưu log, đặt `$env:PYTHONUTF8 = "1"` trong terminal rồi chạy lại.
+
+`check` in phiên bản Python, numpy, seed của bạn và từng TODO đã chạy được hay chưa. Trên bản đề, mọi TODO có nhãn `[todo]` là đúng. Thay `2xxxxxxx` bằng MSSV của bạn. **Dùng cùng một MSSV cho mọi lệnh**, vì seed của bạn sinh từ MSSV.
 
 ## Danh sách TODO
 
@@ -99,14 +101,14 @@ Mọi TODO nằm trong `robot_lab/solution.py`, giữa `# BEGIN TODO n` và `# E
 
 | TODO | Hàm | Việc cần làm | Test |
 |---|---|---|---|
-| 1 | `fk_2link`, `ik_2link` | Động học thuận của tay 2 khâu (`l1 = 0,4`, `l2 = 0,3` m). Động học ngược giải tích: luật cos cho `q2`, `elbow_up` chọn nghiệm `q2 ≤ 0`, trả `None` khi ngoài tầm với | `pytest -k todo1` |
-| 2 | `inflate_grid`, `scan_to_grid` | Làm phồng mỗi ô bị chiếm bằng một đĩa bán kính `radius`. Đổi lượt quét LiDAR (tia có `range < max_range`) thành ô bị chiếm trong hệ toạ độ thế giới, cộng vào lưới cũ mà không sửa nó, rồi làm phồng | `pytest -k todo2` |
-| 3 | `astar` | A* 8 hướng, chi phí 1 / √2, heuristic chấp nhận được, không cắt góc qua ô bị chặn. Trả về đường và số ô đã lấy ra khỏi hàng đợi | `pytest -k todo3` |
-| 4 | `rrt_star` | RRT*: lấy mẫu có thiên về đích, steer tối đa `step`, **chọn cha** trong bán kính `radius`, **nối lại** hàng xóm, chạy tiếp sau khi chạm đích lần đầu. Chỉ dùng `rng` được truyền vào | `pytest -k todo4` |
-| 5 | `shortcut`, `path_curvature` | Cắt tắt ngẫu nhiên khi đoạn thẳng nối hai điểm còn trống, giữ nguyên hai đầu. Độ cong Menger có dấu (dương khi rẽ trái) trên đường đã lấy mẫu lại | `pytest -k todo5` |
-| 6 | `pure_pursuit` | Chỉ số điểm gần nhất chỉ tiến, không lùi. Điểm đích cách robot ít nhất `l_d`. Quay tại chỗ khi điểm đích ở phía sau. Khi `ω` vượt `w_max` thì kẹp `ω` và giảm `v` để giữ nguyên bán kính quay | `pytest -k todo6` |
-| 7 | `navigate` | Vòng kín 20 Hz: `pure_pursuit` → `unicycle_step`, dừng khi tới đích, va chạm hoặc hết giờ, giảm tốc khi gần đích | `pytest -k todo7` |
-| Bonus | `navigate_replan` | Đi từ đầu tới đích **không có bản đồ**: quét LiDAR, cộng vào lưới bằng `scan_to_grid` của bạn, lập kế hoạch bằng `astar` của bạn, lập lại kế hoạch mỗi giây | `pytest -k bonus` |
+| 1 | `fk_2link`, `ik_2link` | Động học thuận của tay 2 khâu (`l1 = 0,4`, `l2 = 0,3` m). Động học ngược giải tích: luật cos cho `q2`, `elbow_up` chọn nghiệm `q2 ≤ 0`, trả `None` khi ngoài tầm với | `python -m pytest -k todo1` |
+| 2 | `inflate_grid`, `scan_to_grid` | Làm phồng mỗi ô bị chiếm bằng một đĩa bán kính `radius`. Đổi lượt quét LiDAR (tia có `range < max_range`) thành ô bị chiếm trong hệ toạ độ thế giới, cộng vào lưới cũ mà không sửa nó, rồi làm phồng | `python -m pytest -k todo2` |
+| 3 | `astar` | A* 8 hướng, chi phí 1 / √2, heuristic chấp nhận được, không cắt góc qua ô bị chặn. Trả về đường và số ô đã lấy ra khỏi hàng đợi | `python -m pytest -k todo3` |
+| 4 | `rrt_star` | RRT*: lấy mẫu có thiên về đích, steer tối đa `step`, **chọn cha** trong bán kính `radius`, **nối lại** hàng xóm, chạy tiếp sau khi chạm đích lần đầu. Chỉ dùng `rng` được truyền vào | `python -m pytest -k todo4` |
+| 5 | `shortcut`, `path_curvature` | Cắt tắt ngẫu nhiên khi đoạn thẳng nối hai điểm còn trống, giữ nguyên hai đầu. Độ cong Menger có dấu (dương khi rẽ trái) trên đường đã lấy mẫu lại | `python -m pytest -k todo5` |
+| 6 | `pure_pursuit` | Chỉ số điểm gần nhất chỉ tiến, không lùi. Điểm đích cách robot ít nhất `l_d`. Quay tại chỗ khi điểm đích ở phía sau. Khi `ω` vượt `w_max` thì kẹp `ω` và giảm `v` để giữ nguyên bán kính quay | `python -m pytest -k todo6` |
+| 7 | `navigate` | Vòng kín 20 Hz: `pure_pursuit` → `unicycle_step`, dừng khi tới đích, va chạm hoặc hết giờ, giảm tốc khi gần đích | `python -m pytest -k todo7` |
+| Bonus | `navigate_replan` | Đi từ đầu tới đích **không có bản đồ**: quét LiDAR, cộng vào lưới bằng `scan_to_grid` của bạn, lập kế hoạch bằng `astar` của bạn, lập lại kế hoạch mỗi giây | `python -m pytest -k bonus` |
 
 `robot_lab/world.py` (given) lo phòng, hành lang, LiDAR, va chạm và bước unicycle. `robot_lab/experiments.py` (given) ghép planner của bạn với controller của bạn và tính số đo.
 
@@ -114,19 +116,19 @@ Chạy toàn bộ test: `python -m pytest -q`. Test bonus tự `skip` khi bạn 
 
 ## Bước 1 · Tay máy và lưới chiếm chỗ (30 phút)
 
-1. Làm TODO 1, chạy `pytest -k todo1`, rồi `python run_all.py arm --mssv 2xxxxxxx`. Lệnh này thử IK → FK trên 200 điểm ngẫu nhiên: số điểm với tới được phải đúng bằng số điểm nằm trong vành khuyên `|l1 − l2| ≤ r ≤ l1 + l2`, sai số FK gần 0.
+1. Làm TODO 1, chạy `python -m pytest -k todo1`, rồi `python run_all.py arm --mssv 2xxxxxxx`. Lệnh này thử IK → FK trên 200 điểm ngẫu nhiên: số điểm với tới được phải đúng bằng số điểm nằm trong vành khuyên `|l1 − l2| ≤ r ≤ l1 + l2`, sai số FK gần 0.
 2. Tính tay: điểm `(0,5; 0,2)` có mấy nghiệm IK? Hai nghiệm khác nhau thế nào?
-3. Làm TODO 2, chạy `pytest -k todo2`. Câu hỏi: với ô lưới 0,05 m và bán kính làm phồng 0,25 m (bán kính robot 0,2 m cộng biên 0,05 m), một vật cản dạng điểm chiếm bao nhiêu ô sau khi làm phồng? Vì sao làm phồng bằng bán kính robot thì planner được coi robot như một điểm?
+3. Làm TODO 2, chạy `python -m pytest -k todo2`. Câu hỏi: với ô lưới 0,05 m và bán kính làm phồng 0,25 m (bán kính robot 0,2 m cộng biên 0,05 m), một vật cản dạng điểm chiếm bao nhiêu ô sau khi làm phồng? Vì sao làm phồng bằng bán kính robot thì planner được coi robot như một điểm?
 
 ## Bước 2 · A*, RRT*, làm mượt (45 phút)
 
-1. Làm TODO 3, 4, 5. Chạy `pytest -k "todo3 or todo4 or todo5"`.
+1. Làm TODO 3, 4, 5. Chạy `python -m pytest -k "todo3 or todo4 or todo5"`.
 2. Đọc `experiments.plan`: nó chạy planner của bạn trên lưới đã làm phồng của bản đồ đã biết và ghi `plan_time_ms`, `planned_length`, `max_abs_curvature`, `n_expanded` (A*) hoặc `n_nodes` (RRT*).
 3. Câu hỏi để nghĩ trước TN A: đường A* thô đi theo tâm các ô, rẽ 45° hay 90°. Robot vi sai phải làm gì ở mỗi góc đó? Làm mượt thay đổi độ cong lớn nhất và khoảng cách tới vật cản thế nào?
 
 ## Bước 3 · Pure pursuit, vòng kín, TN A (35 phút)
 
-1. Làm TODO 6, 7. Chạy `pytest -k "todo6 or todo7"`, rồi `python -m pytest -q`: mọi test TODO PASS.
+1. Làm TODO 6, 7. Chạy `python -m pytest -k "todo6 or todo7"`, rồi `python -m pytest -q`: mọi test TODO PASS.
 2. Ghi dự đoán **có cơ chế**, rồi chạy thí nghiệm A:
 
    ```bash

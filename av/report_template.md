@@ -4,7 +4,7 @@
 - MSSV: <điền MSSV>
 - Repo: <điền link GitHub>
 
-Mọi số trong báo cáo lấy từ `results.json` và `results/*.csv`. Mọi kết quả là mô phỏng trong AV-SIM. Khi so sánh hay xếp hạng, ghi rõ **metric** (CTE rms, `jerk_max_settled`, `completed`...) và **điều kiện** (tốc độ m/s, trễ s).
+Lấy số đo từ `results.json` và `results/*.csv`. Với phép tính tay, ghi công thức và tham số đã dùng. Mọi kết quả là mô phỏng trong AV-SIM. Khi so sánh hay xếp hạng, ghi rõ **metric** (CTE rms, `jerk_max_settled`, `completed`...) và **điều kiện** (tốc độ m/s, trễ s).
 
 ## 0. Dự đoán so với kết quả
 
@@ -44,6 +44,10 @@ Bảng `completed` / CTE rms (m), đường trống, seed tuning đầu tiên.
 
 ## 3. Controller cao tốc (TN B)
 
+Ghi ít nhất hai chỉ số ở trễ 0 từ `eval.quality.medians` trong `results.json`. Chép số gốc hoặc làm tròn đến 2 hay 3 chữ số thập phân.
+
+Nếu đã phải chạy lại `tune` sau khi có `eval`, ghi lý do kỹ thuật và lượt chạy tương ứng với số trong báo cáo.
+
 - Tham số chọn trên seed tuning ở trễ 0,1 s: `k_lat` = <điền>, `k_soft` = <điền>. Lý do (theo `tune.csv`): <điền>.
 - Seed eval ở trễ 0 (trung vị 4 seed):
 
@@ -65,7 +69,9 @@ Bảng `completed` / CTE rms (m), đường trống, seed tuning đầu tiên.
 
 Thảo luận diffusion planner: <điền 2–4 câu: planner học từ dữ liệu vẫn cần controller bám quỹ đạo, vậy kết quả TN A có thay đổi không?>
 
-## 5. Bonus (xoá mục này nếu không làm)
+## 5. Bonus
+
+Chỉ giữ và điền các dòng bonus bạn đã làm. Xóa cả mục này nếu bỏ qua bonus.
 
 - MPC, có và không bù trễ, so với pure pursuit và Stanley ở cùng tốc độ và mức trễ: <điền>.
 - Safety filter: <điền completed, `jerk_max_settled` và CTE rms có và không có filter, ở cùng mức trễ>.

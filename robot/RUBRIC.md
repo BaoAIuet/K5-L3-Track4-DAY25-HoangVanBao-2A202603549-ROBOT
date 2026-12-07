@@ -40,10 +40,12 @@ Coach có thể hỏi 2–3 câu trong buổi hoặc sau buổi, ví dụ: "Ch�
 | Ranh giới với đường A* | +3 | `phase --astar` có trong `results.json`, báo cáo so ranh giới khi bám tâm hành lang và khi bám đường A* ở cùng `v_ref` |
 | Trình bày | +2 | Ít nhất một biểu đồ vẽ từ `results/*.csv`, có nhãn trục, đơn vị, chú thích |
 
+Điểm cuối bằng điểm bắt buộc cộng bonus, tối đa 100 điểm. Áp dụng trần 60 nếu có vi phạm ở mục dưới.
+
 ## Trần điểm
 
 Bài bị giới hạn ở **60 điểm** nếu một trong các điều sau xảy ra:
 
-1. Số trong báo cáo không khớp với `results.json` hoặc với lần chạy lại của `verify.py --rerun`.
+1. Số đo thực nghiệm trong báo cáo không khớp với `results.json` hoặc với lần chạy lại của `verify.py --rerun`.
 2. Cấu hình được chọn bằng seed eval (ví dụ sửa `run_all.py` để chọn trên seed eval, hoặc chạy lại thí nghiệm nhiều lần cho tới khi eval đẹp mà báo cáo không nói rõ).
 3. Sửa tay `results.json` hay `results/*.csv`, sửa hoặc xoá test, sửa `verify.py`, `run_all.py`, `robot_lab/world.py` hay `robot_lab/experiments.py`.

@@ -33,11 +33,20 @@ svg{max-width:100%;height:auto;display:block;margin:10px auto}svg text{fill:var(
 <div class="card"><b>Quan trọng:</b> mọi lệnh chạy từ bên trong thư mục <code>av/</code>. Dùng cùng một MSSV cho mọi lệnh. <code>run_lab.py</code> không chạy TN A, B, C khi chưa có dự đoán tương ứng.</div>
 
 <h2>Bước 0 · Cài đặt (10 phút)</h2>
+<p>Fork Public và clone theo <a href="../../README.md#bắt-đầu">Bước 0 của lab</a>. Từ gốc fork, chép khối lệnh đúng với hệ điều hành.</p>
+<h3>macOS và Linux</h3>
 <pre><code>cd av
 python3 -m venv .venv
-source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python run_lab.py check --mssv 2xxxxxxx</code></pre>
+<h3>Windows PowerShell</h3>
+<pre><code>cd av
+py -m venv .venv
+$env:PYTHONUTF8 = "1"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe run_lab.py check --mssv 2xxxxxxx</code></pre>
+<p>Nếu chưa kích hoạt môi trường trên Windows, dùng <code>.\.venv\Scripts\python.exe</code> thay cho <code>python</code> ở các bước sau.</p>
 
 <h2>Bước 1 · Xe đạp và đỗ xe (35 phút) · TODO 1–2 · TN C</h2>
 <svg viewBox="0 0 640 200" role="img" aria-label="Mô hình xe đạp">
@@ -96,9 +105,8 @@ python run_lab.py eval --mssv 2xxxxxxx</code></pre>
 <p><code>tune</code> chọn <code>k_lat × k_soft</code> trên 4 seed tuning ở trễ 0,1 s; <code>eval</code> chạy đúng tham số đó trên 4 seed eval ở mọi mức trễ. Nếu tham số không còn tốt khi trễ đổi, nêu cơ chế, không chỉ nêu con số.</p>
 
 <h2>Bước 4 · Báo cáo</h2>
-<pre><code>cp report_template.md report.md
-python verify.py --rerun</code></pre>
-<p>Mọi số lấy từ <code>results.json</code> và <code>results/*.csv</code>. Mọi kết quả là <b>mô phỏng</b>, không suy ra cho xe thật.</p>
+<p>Nếu chưa có <code>report.md</code>, tạo file đó từ <a href="../report_template.md">mẫu báo cáo</a>. Điền báo cáo rồi làm theo <a href="../SUBMISSION.md#kiểm-tra-trước-khi-nộp">hướng dẫn kiểm tra và nộp bài</a> để chọn lệnh kiểm phù hợp.</p>
+<p>Lấy số đo thực nghiệm từ <code>results.json</code> và <code>results/*.csv</code>. Với phép tính tay, ghi công thức và tham số đã dùng. Mọi kết quả là <b>mô phỏng</b>, không suy ra cho xe thật.</p>
 
 <h2>Bonus (+10)</h2>
 <pre><code>python run_lab.py sweep-delay --mpc --mssv 2xxxxxxx    # MPC, có và không bù trễ
