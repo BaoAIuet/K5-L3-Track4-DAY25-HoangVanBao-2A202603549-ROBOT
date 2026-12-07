@@ -44,7 +44,7 @@ bản đồ (hoặc LiDAR) → lưới chiếm chỗ + làm phồng → A* / RRT
 
 Hai clip quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-resources` của Track 4, do **Trần Đình Minh Vương (CAIR, lead mảng làm dữ liệu cho Imitation learning from Demonstrations)** phát triển. Clip giúp bạn thấy các khối mình viết chạy trên robot có bánh xe và khớp thật. Bài lab dùng bản numpy 2D ở trên (robot vi sai tròn, tay 2 khâu phẳng) nên chạy nhanh và chấm tự động được. Clip là **mô phỏng**, chỉ minh hoạ, không phải kết quả thí nghiệm A hay B.
 
-Không tải dữ liệu, không cần mạng, không cần ROS. Toàn bộ `python run_all.py all` chạy dưới 1 phút trên CPU laptop.
+Không tải dữ liệu, không cần mạng, không cần ROS. Làm lần lượt TN A và TN B trên CPU laptop. Khi cần tạo lại kết quả, xem [hướng dẫn chạy lại](SUBMISSION.md#chạy-lại-sau-khi-sửa-code).
 
 > [!IMPORTANT]
 > - **Ghi dự đoán trước khi chạy.** `run_all.py` không chạy thí nghiệm A hay B khi chưa có dự đoán tương ứng. Dự đoán không sửa được sau khi thí nghiệm đã có kết quả. Đoán sai vẫn được điểm, miễn là bạn giải thích được vì sao sai.
@@ -60,8 +60,9 @@ Không tải dữ liệu, không cần mạng, không cần ROS. Toàn bộ `pyt
 flowchart LR
     S["0:00 Cài đặt<br/>check"] --> K["0:10 Tay máy + lưới<br/>TODO 1–2 · arm"]
     K --> P["0:40 A*, RRT*, làm mượt<br/>TODO 3–5"]
-    P --> C["1:25 Pure pursuit + vòng kín<br/>TODO 6–7 · TN A"]
-    C --> B["2:00 TN B<br/>câu hỏi mở"]
+    P --> C["1:25 Pure pursuit + vòng kín<br/>TODO 6–7"]
+    C --> A["TN A · Ma trận<br/>predict A → matrix"]
+    A --> B["2:00 TN B · Bản đồ pha<br/>predict B → phase"]
     B --> D["2:15 Thảo luận 10′<br/>diffusion planner"]
     D --> R["2:25 Báo cáo<br/>verify.py --rerun"]
 ```

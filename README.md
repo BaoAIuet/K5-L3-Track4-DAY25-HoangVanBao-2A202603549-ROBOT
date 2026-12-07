@@ -72,9 +72,10 @@ Không nhánh nào dễ hơn hẳn.
 flowchart LR
     S["0:00 Cài đặt<br/>check"] --> K["0:10 Tay 2 khâu + lưới<br/>TODO 1–2"]
     K --> P["0:40 A*, RRT*, làm mượt<br/>TODO 3–5"]
-    P --> C["1:20 Bám đường<br/>TODO 6–7"]
-    C --> E["1:50 Ma trận + bản đồ pha<br/>run_all.py all"]
-    E --> D["2:15 Thảo luận 10′<br/>diffusion planner"]
+    P --> C["1:25 Bám đường<br/>TODO 6–7"]
+    C --> A["TN A · Ma trận<br/>predict A → matrix"]
+    A --> B["2:00 TN B · Bản đồ pha<br/>predict B → phase"]
+    B --> D["2:15 Thảo luận 10′<br/>diffusion planner"]
     D --> R["2:25 Báo cáo<br/>verify.py --rerun"]
 ```
 
@@ -140,7 +141,7 @@ docs/                  guide HTML và bài đọc thảo luận
 | PowerShell chặn `Activate.ps1` | chính sách chạy script của Windows | dùng thẳng `.\.venv\Scripts\python.exe` thay cho `python` |
 | Test TODO báo `NotImplementedError` | chưa làm TODO đó | bình thường trên starter, làm xong TODO thì test chuyển PASS |
 | `ModuleNotFoundError: robot_lab` / `av_lab` / `avsim` | chạy script từ sai thư mục | mọi lệnh chạy từ trong `src/robot/` hoặc `src/av/` |
-| `run_lab.py` báo thiếu dự đoán | chưa ghi dự đoán trước khi chạy thí nghiệm | `python run_lab.py predict A "..." --mssv 2xxxxxxx` rồi chạy lại |
+| Báo thiếu dự đoán | chưa ghi dự đoán cho thí nghiệm sắp chạy | Ghi `predict` cho đúng thí nghiệm theo [hướng dẫn AV](src/av/README.md#lệnh-tóm-tắt) hoặc [hướng dẫn Robot](src/robot/README.md#lệnh-tóm-tắt), rồi chạy thí nghiệm đó. |
 | `verify.py` báo `solution_sha` lệch | code đã đổi sau khi sinh kết quả | Tạo lại kết quả bằng [hướng dẫn AV](src/av/README.md#chạy-lại-thí-nghiệm) hoặc [hướng dẫn Robot](src/robot/SUBMISSION.md#chạy-lại-sau-khi-sửa-code), rồi kiểm lại theo hướng dẫn nộp của nhánh. |
 | Xe AV không hoàn thành ở một số mức trễ | nếu mọi test đều PASS thì có thể không phải lỗi code, mà là hiện tượng bài muốn bạn đo | ghi vào báo cáo kèm số đo và cơ chế bạn đề xuất |
 
