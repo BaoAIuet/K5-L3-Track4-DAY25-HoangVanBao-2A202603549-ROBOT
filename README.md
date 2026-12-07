@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
+</p>
+
+<p align="center">
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-2e548a?style=flat-square">
   <img alt="Buổi" src="https://img.shields.io/badge/bu%E1%BB%95i-3%20gi%E1%BB%9D-1a3355?style=flat-square">
   <img alt="Phần cứng" src="https://img.shields.io/badge/CPU-offline%2C%20kh%C3%B4ng%20t%E1%BA%A3i%20d%E1%BB%AF%20li%E1%BB%87u-2f8f5b?style=flat-square">
@@ -17,6 +21,14 @@
 - giải thích bằng số đo vì sao một thiết lập thắng hay thua.
 
 Cả hai nhánh chạy offline trên CPU laptop, chỉ cần `numpy` và `pytest`.
+
+| Nhánh Robot · A* + pure pursuit, IK | Nhánh AV · xe trên cao tốc AI20K-AV-SIM |
+|---|---|
+| <img src="guide/assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D quét LiDAR, đi theo đường A* bằng pure pursuit tới ô đích xanh" width="420"> | <img src="guide/assets/avsim-cutin.gif" alt="AV-SIM camera bám theo: xe phía trước chen vào làn, khoảng cách tụt còn 1,8 m" width="420"> |
+| <img src="guide/assets/robot-arm-ik.gif" alt="Tay Franka Panda trong MuJoCo 3D dùng động học ngược bám waypoint, gắp khối đỏ đặt vào ô xanh" width="420"> | <img src="guide/assets/avsim-truck.png" alt="Trình xem AV-SIM camera bám theo: xe tải dừng giữa làn ở khúc cua" width="420"> |
+| Cùng thuật toán bạn viết, chạy trên robot 3D: A* trên lưới làm phồng, pure pursuit, LiDAR 90 tia (tua nhanh 4×); tay 7 khớp bám waypoint bằng IK | Đường cao tốc có xe khác chen làn và một xe tải dừng ở khúc cua. Xe chở LiDAR, bạn viết luật lái |
+
+Clip robot quay từ bản 3D MuJoCo trong repo mô phỏng robot `track4-sim-resources` của Track 4; bài lab nhánh Robot chạy bản numpy 2D (robot vi sai, tay 2 khâu) cùng thuật toán. Ảnh và clip AV quay từ trình xem của AI20K-AV-SIM (tác giả: anh Mậu Dũng). Mọi hình là **mô phỏng**, chỉ minh hoạ cảnh, không phải kết quả thí nghiệm.
 
 ## Chọn nhánh
 
@@ -48,7 +60,7 @@ cd K5-L3L4-Track4-Day25-Planning-Control
 cd robot      # hoặc: cd av
 ```
 
-Sau đó làm theo README của nhánh. **Mọi lệnh chạy từ bên trong thư mục nhánh**, venv cũng tạo trong thư mục đó.
+Sau đó làm theo README của nhánh. **Mọi lệnh chạy từ bên trong thư mục nhánh**, venv cũng tạo trong thư mục đó. Hướng dẫn trực quan (mở bằng trình duyệt, chạy cả khi offline): [guide/index.html](guide/index.html).
 
 ## Lịch buổi học (3 giờ)
 

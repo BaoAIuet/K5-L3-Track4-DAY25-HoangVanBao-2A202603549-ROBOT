@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 25 · Lập kế hoạch và điều khiển · Chọn nhánh</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 920px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1d232a; }
+  .hero { width: 100%; border-radius: 12px; display: block; }
+  h1 { font-size: 1.6rem; margin: 1.2rem 0 .2rem; }
+  .sub { color: #5b6672; margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  a.card { display: block; border: 1px solid #d5dbe1; border-radius: 10px; padding: 1rem 1.2rem; text-decoration: none; color: inherit; }
+  a.card:hover { border-color: #2f6fd0; background: #f5f8fd; }
+  .card img { width: 100%; aspect-ratio: 7 / 4; object-fit: contain; border-radius: 8px; display: block; margin-bottom: .6rem; background: #0f1720; }
+  .card h2 { margin: .2rem 0 .5rem; font-size: 1.2rem; color: #2f6fd0; }
+  .card ul { padding-left: 1.1rem; margin: .4rem 0 0; }
+  .note { margin-top: 1.5rem; font-size: .92rem; color: #5b6672; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141413; color: #ecebe6; } .sub, .note { color: #a3a29b; }
+    a.card { border-color: #34332f; } a.card:hover { background: #1e2633; border-color: #58a6ff; } .card h2 { color: #58a6ff; }
+  }
+</style>
+</head>
+<body>
+<img class="hero" src="assets/hero.svg" alt="AI20K · Track 4 · Day 25 · Lập kế hoạch và điều khiển">
+<h1>Day 25 · Lập kế hoạch và điều khiển</h1>
+<p class="sub">K5 L3L4 · Track 4 · 11/12/2026 · CS10 Kinematics, Motion Planning &amp; Control · Chọn <b>một</b> nhánh và làm hết nhánh đó.</p>
+<div class="grid">
+  <a class="card" href="../robot/guide/index.html">
+    <img src="assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D đi theo đường A* bằng pure pursuit">
+    <h2>Nhánh Robot →</h2>
+    <p>Robot vi sai trong phòng có vật cản, tay máy 2 khâu.</p>
+    <ul><li>FK / IK tay 2 khâu, lưới chiếm chỗ từ LiDAR</li><li>A*, RRT*, làm mượt, độ cong</li><li>Pure pursuit, vòng kín 20 Hz, hành lang hẹp</li></ul>
+  </a>
+  <a class="card" href="../av/guide/index.html">
+    <img src="assets/avsim-cutin.gif" alt="Xe ego trên cao tốc AI20K-AV-SIM, xe làn trái cắt vào">
+    <h2>Nhánh xe tự hành (AV) →</h2>
+    <p>Xe trên cao tốc AI20K-AV-SIM, có xe khác và trễ actuator.</p>
+    <ul><li>Mô hình xe đạp, A* cho bãi đỗ</li><li>Đổi làn bậc 5, PID, pure pursuit, Stanley</li><li>Controller cao tốc dưới trễ 0 – 0,3 s</li></ul>
+  </a>
+</div>
+<p class="note">Cả hai nhánh chạy offline trên CPU, không cần tải dữ liệu. Mã nhánh AV lấy từ AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT licence. Clip nhánh Robot quay từ bản 3D MuJoCo trong repo mô phỏng robot <code>track4-sim-resources</code> của Track 4; bài lab nhánh Robot chạy bản numpy 2D cùng thuật toán. Mọi hình là mô phỏng.</p>
+</body>
+</html>

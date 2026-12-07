@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 25 · Nhánh Robot · Lập kế hoạch và điều khiển</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5f5f5a;--card:#fff;--line:#deddd6;--accent:#1f6feb;--ok:#1a7f37;--warn:#b35900;--code:#f2f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29b;--card:#1e1e1c;--line:#34332f;--accent:#58a6ff;--ok:#3fb950;--warn:#e3a35a;--code:#262623}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}h1{font-size:1.7rem;margin:.2em 0}h2{margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.2em}
+.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+pre{background:var(--code);border-radius:8px;padding:10px 64px 10px 12px;overflow:auto;position:relative;margin:8px 0}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+button.copy{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;font-size:.8em;cursor:pointer;padding:2px 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+figure{margin:14px 0}figure img{width:100%;border-radius:10px;display:block;background:#0f1720}figcaption{color:var(--muted);font-size:.9em;margin-top:4px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+svg{max-width:100%;height:auto;display:block;margin:10px auto}svg text{fill:var(--fg);font:13px system-ui,sans-serif}svg .m{fill:var(--muted)}
+.stroke{stroke:var(--fg)}.acc{stroke:var(--accent)}.accf{fill:var(--accent)}.okf{fill:var(--ok)}.warnf{fill:var(--warn)}
+</style>
+</head>
+<body>
+<main>
+<p class="meta">K5 L3L4 · Track 4 · Day 25 · 11/12/2026 · Bài nộp cá nhân · Giảng viên: anh Mậu Dũng</p>
+<h1>Nhánh Robot · Planner tìm ra đường, robot có đi theo được không?</h1>
+<p>Bạn viết 7 TODO: FK/IK tay 2 khâu, lưới chiếm chỗ từ LiDAR, A*, RRT*, làm mượt, pure pursuit và vòng kín 20 Hz. Sau đó chạy TN A (planner × khoảng nhìn trước) và TN B (khoảng nhìn trước × bề rộng hành lang, câu hỏi mở). Chạy hoàn toàn trên CPU, không cần tải dữ liệu, không cần ROS.</p>
+<div class="pair">
+  <figure><img src="../../guide/assets/robot-nav-3d.gif" alt="TurtleBot3 trong MuJoCo 3D quét LiDAR, đi theo đường A* bằng pure pursuit"><figcaption>A* + pure pursuit trên TurtleBot3 (tua nhanh 4×). Cam: đường A*. Xanh: vết robot. Đỏ: LiDAR.</figcaption></figure>
+  <figure><img src="../../guide/assets/robot-arm-ik.gif" alt="Tay Franka Panda bám waypoint bằng IK, gắp khối đỏ"><figcaption>IK trên tay Franka Panda 7 khớp. Cam: quỹ đạo đặt trước. Xanh: vết đầu kẹp.</figcaption></figure>
+</div>
+<p class="meta">Hai clip quay từ bản 3D MuJoCo trong repo mô phỏng robot <code>track4-sim-resources</code> của Track 4, chỉ để minh hoạ. Bài lab chạy bản numpy 2D (robot tròn vi sai, tay 2 khâu phẳng) với cùng thuật toán. Clip không phải kết quả TN A hay TN B.</p>
+<div class="card"><b>Quan trọng:</b> mọi lệnh chạy từ bên trong thư mục <code>robot/</code>. Dùng cùng một MSSV cho mọi lệnh, vì seed của bạn sinh từ MSSV. Ghi dự đoán trước khi chạy TN A, TN B.</div>
+
+<h2>Bước 0 · Cài đặt (10 phút)</h2>
+<pre><code>cd robot
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python run_all.py check --mssv 2xxxxxxx</code></pre>
+<p>Trên bản đề, mọi TODO báo <code>chưa làm</code> là đúng.</p>
+
+<h2>Bước 1 · Tay máy và lưới chiếm chỗ (30 phút) · TODO 1–2</h2>
+<svg viewBox="0 0 640 230" role="img" aria-label="Tay 2 khâu có hai nghiệm IK và lưới làm phồng">
+  <g>
+    <circle cx="90" cy="190" r="6" class="accf"/><text x="60" y="215">gốc (0, 0)</text>
+    <line x1="90" y1="190" x2="190" y2="80" class="acc" stroke-width="4"/>
+    <line x1="190" y1="80" x2="270" y2="120" class="acc" stroke-width="4"/>
+    <line x1="90" y1="190" x2="215" y2="185" stroke="var(--warn)" stroke-width="4" stroke-dasharray="7 4"/>
+    <line x1="215" y1="185" x2="270" y2="120" stroke="var(--warn)" stroke-width="4" stroke-dasharray="7 4"/>
+    <circle cx="270" cy="120" r="7" class="okf"/><text x="280" y="115">đích (x, y)</text>
+    <text x="150" y="60" class="m">khuỷu lên</text><text x="160" y="212" class="m">khuỷu xuống</text>
+    <text x="40" y="30">cos q2 = (x² + y² − l1² − l2²) / (2 l1 l2)</text>
+  </g>
+  <g transform="translate(400,40)">
+    <g stroke="var(--line)"><path d="M0 0h200M0 20h200M0 40h200M0 60h200M0 80h200M0 100h200M0 120h200M0 140h200M0 160h200M0 0v160M20 0v160M40 0v160M60 0v160M80 0v160M100 0v160M120 0v160M140 0v160M160 0v160M180 0v160M200 0v160"/></g>
+    <circle cx="100" cy="80" r="50" fill="var(--warn)" fill-opacity=".22" stroke="var(--warn)"/>
+    <rect x="90" y="70" width="20" height="20" class="warnf"/>
+    <text x="0" y="185" class="m">1 ô bị chiếm → đĩa bán kính r</text>
+  </g>
+</svg>
+<table><tr><th>TODO</th><th>Gợi ý</th></tr>
+<tr><td>1 <code>fk_2link</code>, <code>ik_2link</code></td><td>Luật cos cho <code>q2</code>; <code>elbow_up</code> chọn nghiệm <code>q2 ≤ 0</code>; trả <code>None</code> khi ngoài vành khuyên <code>|l1 − l2| ≤ r ≤ l1 + l2</code>.</td></tr>
+<tr><td>2 <code>inflate_grid</code>, <code>scan_to_grid</code></td><td>Chỉ tia có <code>range &lt; max_range</code> mới là vật cản. Không sửa lưới cũ (trả bản sao). Làm phồng bằng bán kính robot thì planner coi robot là một điểm.</td></tr></table>
+<pre><code>python -m pytest -q -k "todo1 or todo2"
+python run_all.py arm --mssv 2xxxxxxx</code></pre>
+
+<h2>Bước 2 · A*, RRT*, làm mượt (45 phút) · TODO 3–5</h2>
+<svg viewBox="0 0 640 200" role="img" aria-label="Đường A* thô và sau khi làm mượt">
+  <rect x="250" y="40" width="70" height="90" class="warnf" opacity=".35"/>
+  <rect x="400" y="90" width="60" height="80" class="warnf" opacity=".35"/>
+  <path d="M60 160 L120 160 L160 120 L240 120 L240 30 L340 30 L380 70 L560 70" fill="none" class="stroke" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M60 160 L235 32 L345 35 L560 70" fill="none" class="acc" stroke-width="3"/>
+  <circle cx="60" cy="160" r="6" class="okf"/><circle cx="560" cy="70" r="6" class="okf"/>
+  <text x="70" y="190" class="m">nét đứt: A* thô (rẽ 45° / 90° theo tâm ô)</text>
+  <text x="360" y="190" class="m">nét xanh: sau khi cắt tắt</text>
+</svg>
+<table><tr><th>TODO</th><th>Gợi ý</th></tr>
+<tr><td>3 <code>astar</code></td><td>8 hướng, chi phí 1 / √2, heuristic chấp nhận được, không cắt góc qua ô bị chặn. Trả về cả số ô đã lấy khỏi hàng đợi.</td></tr>
+<tr><td>4 <code>rrt_star</code></td><td>Thiên về đích, steer tối đa <code>step</code>, <b>chọn cha</b> và <b>nối lại</b> trong bán kính <code>radius</code>, chạy tiếp sau lần chạm đích đầu. Chỉ dùng <code>rng</code> được truyền vào.</td></tr>
+<tr><td>5 <code>shortcut</code>, <code>path_curvature</code></td><td>Giữ nguyên hai đầu. Độ cong Menger có dấu, dương khi rẽ trái.</td></tr></table>
+<pre><code>python -m pytest -q -k "todo3 or todo4 or todo5"</code></pre>
+
+<h2>Bước 3 · Pure pursuit, vòng kín, TN A (35 phút) · TODO 6–7</h2>
+<svg viewBox="0 0 640 230" role="img" aria-label="Hình học pure pursuit">
+  <path d="M40 200 Q 300 200, 600 40" fill="none" class="stroke" stroke-width="2"/>
+  <circle cx="120" cy="185" r="14" fill="none" class="acc" stroke-width="2"/>
+  <line x1="120" y1="185" x2="225" y2="200" class="acc" stroke-width="2"/>
+  <line x1="120" y1="185" x2="366" y2="142" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M169.5 192 A50 50 0 0 0 169.2 176.4" fill="none" class="stroke" stroke-width="1.5"/>
+  <circle cx="366" cy="142" r="6" class="okf"/>
+  <text x="178" y="190" class="m">α</text>
+  <text x="200" y="138" class="m">l_d (khoảng nhìn trước)</text>
+  <text x="200" y="222" class="m">hướng robot</text>
+  <text x="378" y="170">điểm đích trên đường</text>
+  <text x="470" y="215" class="m">nét đen: đường cần bám</text>
+  <text x="40" y="30">ω = 2 v sin α / L, L = khoảng cách tới điểm đích (≥ l_d) · ω vượt w_max: kẹp ω, giảm v</text>
+</svg>
+<p>Chỉ số điểm gần nhất chỉ tiến, không lùi. Điểm đích ở phía sau thì quay tại chỗ. <code>navigate</code> dừng khi tới đích, va chạm hoặc hết giờ, và giảm tốc khi gần đích.</p>
+<pre><code>python -m pytest -q
+python run_all.py predict A "Mình đoán ... vì ..." --mssv 2xxxxxxx
+python run_all.py matrix --mssv 2xxxxxxx</code></pre>
+<p>Chọn cặp (planner, <code>l_d</code>) trên 5 phòng tuning, rồi chạy <b>chỉ</b> cặp đó trên 5 phòng eval. Câu xếp hạng phải nêu metric và điều kiện.</p>
+
+<h2>Bước 4 · TN B · câu hỏi mở (15 phút)</h2>
+<svg viewBox="0 0 640 170" role="img" aria-label="Hành lang zig-zag với bề rộng W">
+  <path d="M30 60 L200 60 L260 20 L430 20 L490 60 L620 60" fill="none" class="stroke" stroke-width="2"/>
+  <path d="M30 130 L200 130 L260 90 L430 90 L490 130 L620 130" fill="none" class="stroke" stroke-width="2"/>
+  <path d="M30 95 L200 95 L260 55 L430 55 L490 95 L620 95" fill="none" class="acc" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="110" y1="60" x2="110" y2="130" stroke="var(--warn)" stroke-width="2"/><text x="118" y="115" class="m">W</text>
+  <text x="300" y="150" class="m">nét xanh: tâm hành lang (đường tham chiếu)</text>
+</svg>
+<p>Không có đáp án định sẵn. Đo lưới "tới đích / 5" theo <code>W × l_d</code>, mô tả ranh giới bằng một quan hệ gần đúng, giải thích bằng hình học ở góc hành lang (có ít nhất một phép tính), rồi nêu khi nào quan hệ đó có thể sai.</p>
+<pre><code>python run_all.py predict B "Mình đoán ranh giới nằm ở ... vì ..." --mssv 2xxxxxxx
+python run_all.py phase --mssv 2xxxxxxx</code></pre>
+
+<h2>Bước 5 · Báo cáo</h2>
+<pre><code>cp report_template.md report.md
+python verify.py --rerun</code></pre>
+<p>Mọi số lấy từ <code>results.json</code> và <code>results/*.csv</code> do code của bạn sinh ra. Mọi kết quả là <b>mô phỏng</b>, không suy ra cho robot thật.</p>
+
+<h2>Bonus (+10)</h2>
+<pre><code>python run_all.py noise --mssv 2xxxxxxx            # bản đồ LiDAR tự dựng, lập lại kế hoạch
+python run_all.py phase --astar --mssv 2xxxxxxx    # ranh giới khi bám đường A*</code></pre>
+<p>Chi tiết điểm và lệnh trong <a href="../README.md">robot/README.md</a> và <a href="../RUBRIC.md">RUBRIC.md</a>.</p>
+</main>
+<script>
+document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy';b.textContent='Chép';b.onclick=function(){var t=pre.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép'},1200)},function(){b.textContent='Chọn thủ công'})};pre.appendChild(b)});
+</script>
+</body>
+</html>

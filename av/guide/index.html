@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 25 · Nhánh AV · Lập kế hoạch và điều khiển</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5f5f5a;--card:#fff;--line:#deddd6;--accent:#1f6feb;--ok:#1a7f37;--warn:#b35900;--code:#f2f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29b;--card:#1e1e1c;--line:#34332f;--accent:#58a6ff;--ok:#3fb950;--warn:#e3a35a;--code:#262623}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}h1{font-size:1.7rem;margin:.2em 0}h2{margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.2em}
+.meta{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+pre{background:var(--code);border-radius:8px;padding:10px 64px 10px 12px;overflow:auto;position:relative;margin:8px 0}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+button.copy{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;font-size:.8em;cursor:pointer;padding:2px 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+figure{margin:14px 0}figure img{width:100%;border-radius:10px;display:block;background:#0f1720}figcaption{color:var(--muted);font-size:.9em;margin-top:4px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+svg{max-width:100%;height:auto;display:block;margin:10px auto}svg text{fill:var(--fg);font:13px system-ui,sans-serif}svg .m{fill:var(--muted)}
+.stroke{stroke:var(--fg)}.acc{stroke:var(--accent)}.accf{fill:var(--accent)}.okf{fill:var(--ok)}.warnf{fill:var(--warn)}
+</style>
+</head>
+<body>
+<main>
+<p class="meta">K5 L3L4 · Track 4 · Day 25 · 11/12/2026 · Bài nộp cá nhân · Giảng viên: anh Mậu Dũng</p>
+<h1>Nhánh AV · Lệnh lái tới chậm 0,2 s, luật nào còn giữ được xe trên làn?</h1>
+<p>Bạn viết 7 TODO: mô hình xe đạp, A* cho bãi đỗ, đổi làn bằng đa thức bậc 5, PID, pure pursuit và Stanley, bộ giữ làn và controller cao tốc. Mọi thứ chạy vòng kín trong <b>AI20K-AV-SIM</b> (tác giả: anh Mậu Dũng). Sau đó đo TN C (đỗ xe), TN A (trễ actuator) và TN B (chọn tham số controller).</p>
+<div class="pair">
+  <figure><img src="../../guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego, xe làn trái cắt vào"><figcaption>Cao tốc có xe khác: xe làn trái cắt vào trước xe ego.</figcaption></figure>
+  <figure><img src="../../guide/assets/avsim-truck.png" alt="Xe tải đứng yên chắn làn giữa ở đoạn cua"><figcaption>Đoạn cua có xe tải đứng yên chắn làn giữa.</figcaption></figure>
+</div>
+<p class="meta">Ảnh và clip quay từ trình xem của AI20K-AV-SIM, xe do bộ lái mẫu điều khiển ở trễ 0 chỉ để giới thiệu khung cảnh. Không phải kết quả thí nghiệm. Mọi hình là mô phỏng.</p>
+<div class="card"><b>Quan trọng:</b> mọi lệnh chạy từ bên trong thư mục <code>av/</code>. Dùng cùng một MSSV cho mọi lệnh. <code>run_lab.py</code> không chạy TN A, B, C khi chưa có dự đoán tương ứng.</div>
+
+<h2>Bước 0 · Cài đặt (10 phút)</h2>
+<pre><code>cd av
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python run_lab.py check --mssv 2xxxxxxx</code></pre>
+
+<h2>Bước 1 · Xe đạp và đỗ xe (35 phút) · TODO 1–2 · TN C</h2>
+<svg viewBox="0 0 640 200" role="img" aria-label="Mô hình xe đạp">
+  <line x1="120" y1="150" x2="420" y2="70" class="stroke" stroke-width="3"/>
+  <rect x="95" y="138" width="50" height="22" rx="4" transform="rotate(-15 120 150)" fill="none" class="stroke" stroke-width="2"/>
+  <rect x="395" y="58" width="50" height="22" rx="4" transform="rotate(10 420 70)" fill="none" class="acc" stroke-width="3"/>
+  <circle cx="250" cy="115" r="6" class="okf"/><text x="230" y="140" class="m">trọng tâm</text>
+  <text x="80" y="185" class="m">trục sau</text><text x="400" y="45">trục trước · góc lái δ</text>
+  <text x="250" y="80" class="m">L = l_f + l_r = 2,8 m</text>
+  <text x="40" y="25">β = atan(l_r tan δ / L) · bán kính quay R = L / tan δ</text>
+</svg>
+<figure><img src="../../guide/assets/avsim-parking.png" alt="Bãi đỗ nhìn từ trên, xe ở điểm xuất phát"><figcaption>Một bãi đỗ trong AI20K-AV-SIM nhìn từ trên. A* của bạn tìm đường tới ô đích trên lưới đã làm phồng, rồi bo góc bán kính <code>radius</code>.</figcaption></figure>
+<p>Tính tay bán kính quay ở <code>δ_max = 0,55 rad</code>, so với bán kính bo góc <code>3 m</code> và giới hạn độ cong <code>0,40 1/m</code>.</p>
+<pre><code>python -m pytest -q -k "todo1 or todo2"
+python run_lab.py predict C "Mình đoán ... vì ..." --mssv 2xxxxxxx
+python run_lab.py park --mssv 2xxxxxxx</code></pre>
+
+<h2>Bước 2 · Đổi làn, PID, luật lái (45 phút) · TODO 3–6 · TN A</h2>
+<svg viewBox="0 0 640 210" role="img" aria-label="Pure pursuit và Stanley">
+  <g>
+    <path d="M20 170 C 120 160, 200 110, 300 60" fill="none" class="stroke" stroke-width="2"/>
+    <rect x="50" y="150" width="44" height="20" rx="4" fill="none" class="acc" stroke-width="2"/>
+    <circle cx="210" cy="104" r="5" class="okf"/>
+    <line x1="72" y1="160" x2="210" y2="104" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="2"/>
+    <text x="100" y="120" class="m">l_d</text>
+    <text x="20" y="30">Pure pursuit</text><text x="20" y="200" class="m">δ = atan(2 L sin α / l_d)</text>
+  </g>
+  <g transform="translate(330,0)">
+    <path d="M10 120 L290 120" fill="none" class="stroke" stroke-width="2"/>
+    <rect x="90" y="140" width="60" height="22" rx="4" transform="rotate(-12 120 150)" fill="none" class="acc" stroke-width="2"/>
+    <circle cx="148" cy="144" r="5" class="accf"/>
+    <line x1="148" y1="144" x2="148" y2="120" stroke="var(--warn)" stroke-width="2"/>
+    <text x="156" y="138" class="m">e (tại trục trước)</text>
+    <text x="10" y="30">Stanley</text><text x="10" y="200" class="m">δ = e_ψ + atan(k e / (k_soft + v))</text>
+  </g>
+</svg>
+<p>Trễ actuator nằm ở <code>av_lab/delay.py</code>: hàng đợi FIFO <code>n = round(τ / 0,05)</code> bước giữa luật lái và xe. Lệnh tính ở bước <code>k</code> chỉ tác dụng ở bước <code>k + n</code>. Trong thời gian <code>τ</code> ở tốc độ <code>v</code>, xe đi được bao xa? So quãng đó với các khoảng cách hình học mà mỗi luật dùng.</p>
+<svg viewBox="0 0 640 110" role="img" aria-label="Hàng đợi trễ actuator">
+  <rect x="20" y="35" width="120" height="44" rx="8" fill="none" class="acc" stroke-width="2"/><text x="36" y="62">luật lái của bạn</text>
+  <g stroke="var(--warn)" fill="none" stroke-width="2"><rect x="190" y="40" width="40" height="34"/><rect x="230" y="40" width="40" height="34"/><rect x="270" y="40" width="40" height="34"/><rect x="310" y="40" width="40" height="34"/></g>
+  <text x="200" y="98" class="m">FIFO n bước (τ = 0 / 0,1 / 0,2 / 0,3 s)</text>
+  <rect x="400" y="35" width="120" height="44" rx="8" fill="none" class="stroke" stroke-width="2"/><text x="420" y="62">xe đạp 20 Hz</text>
+  <path d="M140 57h50M350 57h50" class="stroke" stroke-width="2"/>
+</svg>
+<pre><code>python -m pytest -q -k "todo3 or todo4 or todo5 or todo6"
+python run_lab.py predict A "Mình đoán ... hỏng trước ở ... m/s, trễ ... s, vì ..." --mssv 2xxxxxxx
+python run_lab.py sweep-delay --mssv 2xxxxxxx</code></pre>
+<p class="warn">So độ êm bằng <code>jerk_max_settled</code> (bỏ 1 giây đầu), không bằng <code>jerk_max</code>: khi có trễ, lệnh đầu tiên tới như một bước nhảy với mọi luật lái.</p>
+
+<h2>Bước 3 · Controller cao tốc (45 phút) · TODO 7 · TN B</h2>
+<figure><img src="../../guide/assets/avsim-course.png" alt="Cao tốc nhìn từ trên, xe làn trái cắt vào trước xe ego"><figcaption>Nhìn từ trên: xe làn trái cắt vào trước xe ego. Controller quyết định khi nào đổi làn, lập quỹ đạo bậc 5 rồi bám bằng Stanley.</figcaption></figure>
+<pre><code>python -m pytest -q -k todo7
+python run_lab.py predict B "Mình đoán tham số chọn ở trễ 0,1 s sẽ ... ở trễ 0,2 s vì ..." --mssv 2xxxxxxx
+python run_lab.py tune --mssv 2xxxxxxx
+python run_lab.py eval --mssv 2xxxxxxx</code></pre>
+<p><code>tune</code> chọn <code>k_lat × k_soft</code> trên 4 seed tuning ở trễ 0,1 s; <code>eval</code> chạy đúng tham số đó trên 4 seed eval ở mọi mức trễ. Nếu tham số không còn tốt khi trễ đổi, nêu cơ chế, không chỉ nêu con số.</p>
+
+<h2>Bước 4 · Báo cáo</h2>
+<pre><code>cp report_template.md report.md
+python verify.py --rerun</code></pre>
+<p>Mọi số lấy từ <code>results.json</code> và <code>results/*.csv</code>. Mọi kết quả là <b>mô phỏng</b>, không suy ra cho xe thật.</p>
+
+<h2>Bonus (+10)</h2>
+<pre><code>python run_lab.py sweep-delay --mpc --mssv 2xxxxxxx    # MPC, có và không bù trễ
+python run_lab.py eval --safety --mssv 2xxxxxxx        # safety filter
+python run_lab.py tier --eval-code XXXX --v-set 23 --mssv 2xxxxxxx   # mức thử thách</code></pre>
+<p>Điều kiện từng mức và điểm trong <a href="../README.md">av/README.md</a> và <a href="../RUBRIC.md">RUBRIC.md</a>. Mã AV-SIM: MIT licence, xem <code>av/LICENSE</code> và <code>av/NOTICE</code>.</p>
+</main>
+<script>
+document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy';b.textContent='Chép';b.onclick=function(){var t=pre.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép'},1200)},function(){b.textContent='Chọn thủ công'})};pre.appendChild(b)});
+</script>
+</body>
+</html>

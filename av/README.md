@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="../guide/assets/hero.svg" alt="Lập kế hoạch và điều khiển · Track 4 · Day 25" width="100%">
+</p>
+
+<p align="center">
   <img alt="Nhánh" src="https://img.shields.io/badge/nh%C3%A1nh-AV-2e548a?style=flat-square">
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-1a3355?style=flat-square">
   <img alt="TODO" src="https://img.shields.io/badge/TODO-7-c83538?style=flat-square">
@@ -33,6 +37,13 @@ Mọi thứ chạy vòng kín trong **AI20K-AV-SIM** (tác giả: anh Mậu Dũn
 ```
 quan sát (pose, Frenet, xe khác) → chọn làn → quỹ đạo bậc 5 → Stanley / pure pursuit + PID → [trễ actuator] → xe đạp 20 Hz
 ```
+
+| Cao tốc có xe khác (TN A, TN B) | Đoạn cong có xe tải đứng yên |
+|---|---|
+| <img src="../guide/assets/avsim-cutin.gif" alt="Camera bám sau xe ego trên cao tốc AI20K-AV-SIM, một xe từ làn trái cắt vào trước mặt" width="420"> | <img src="../guide/assets/avsim-truck.png" alt="Camera bám sau xe ego ở đoạn cua, xe tải đứng yên chắn làn giữa" width="420"> |
+| Xe ego (giữa) gặp xe làn trái cắt vào. Đây là tình huống controller của bạn phải xử lý ở TODO 7 | Xe chậm hoặc đứng yên chắn làn: controller phải quyết định đổi làn và lập quỹ đạo bậc 5 |
+
+Ảnh và clip quay từ trình xem của AI20K-AV-SIM (tác giả: anh Mậu Dũng), xe do bộ lái mẫu điều khiển ở trễ 0 chỉ để giới thiệu khung cảnh. Đây **không** phải kết quả thí nghiệm A hay B, và là **mô phỏng**.
 
 Không tải dữ liệu, không cần mạng. Toàn bộ `python run_lab.py all` chạy khoảng 1–2 phút trên CPU laptop.
 
@@ -117,6 +128,11 @@ Chạy toàn bộ test: `python -m pytest -q`. Test bonus tự `skip` khi bạn 
 
 Gợi ý dự đoán C: biên làm phồng vật cản (`margin`) lớn thì đường an toàn hơn nhưng dễ không tìm được đường. Với bãi của bạn thì sao?
 
+<p align="center">
+  <img src="../guide/assets/avsim-parking.png" alt="Bãi đỗ trong AI20K-AV-SIM nhìn từ trên: xe ở điểm xuất phát, ô đích và các xe đang đỗ" width="640">
+  <br><sub>Một bãi đỗ trong AI20K-AV-SIM, nhìn từ trên: xe ở điểm xuất phát, chưa có đường đi. A* của bạn phải tìm đường tới ô đích mà không chạm xe đang đỗ.</sub>
+</p>
+
 ## Bước 2 · Đổi làn, PID, luật lái (45 phút) · TN A
 
 1. Làm TODO 3, 4, 5, 6. Chạy `pytest -k "todo3 or todo4 or todo5 or todo6"`.
@@ -152,6 +168,11 @@ Gợi ý dự đoán C: biên làm phồng vật cản (`margin`) lớn thì đ�
    - Kết quả: `results/tune.csv`, `results/eval.csv`, và `eval.quality` trong `results.json` (trung vị ở trễ 0 so với ngưỡng chất lượng của rubric).
 
 Câu hỏi: tham số tốt nhất ở trễ 0,1 s có còn tốt ở trễ 0,2 s không? Nếu không, nêu cơ chế, không chỉ nêu con số.
+
+<p align="center">
+  <img src="../guide/assets/avsim-course.png" alt="Toàn cảnh cao tốc nhìn từ trên trong AI20K-AV-SIM, xe làn trái cắt vào trước xe ego" width="640">
+  <br><sub>Nhìn từ trên: xe làn trái cắt vào trước xe ego. Controller của bạn chạy trên đúng khung cảnh này, có thêm hàng đợi trễ actuator.</sub>
+</p>
 
 Chạy cả ba thí nghiệm một lần: `python run_lab.py all --mssv 2xxxxxxx` (cần đủ 3 dự đoán).
 
