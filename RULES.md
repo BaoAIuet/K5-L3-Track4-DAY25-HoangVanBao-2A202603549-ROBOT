@@ -4,7 +4,7 @@
 
 ## Bài cá nhân
 
-- Mỗi học viên nộp URL fork Public của mình trên LMS cho nhánh chính. Nếu làm cả hai nhánh, xem [cách gửi minh chứng](SUBMISSION.md). Code TODO, kết quả và báo cáo là của bạn.
+- Mỗi học viên nộp URL fork Public của mình trên LMS cho nhánh chính. Nếu làm cả hai nhánh, giữ nhánh phụ trong cùng fork theo [hướng dẫn nộp](SUBMISSION.md). Code TODO, kết quả và báo cáo là của bạn.
 - Seed của bạn sinh từ MSSV (`--mssv`). Chạy bằng MSSV của người khác là nộp bài của người khác.
 - Lấy số đo thực nghiệm từ file kết quả do code nộp sinh ra. Với phép tính tay, ghi công thức và tham số đã dùng. Không sửa tay file kết quả.
 - Không sửa hay xoá test. Không sửa `verify.py` hay các file ghi "given" (`experiments.py`, `world.py`, `delay.py`, `scaffold.py`, gói `avsim/`). Không đổi lưới quét bắt buộc.

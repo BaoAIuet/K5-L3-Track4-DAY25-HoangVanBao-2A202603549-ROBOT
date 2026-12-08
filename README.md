@@ -118,7 +118,7 @@ Bản đầy đủ: [quy tắc chung](RULES.md) và quy tắc riêng của nhán
 
 ## Nộp bài
 
-Nộp bài của nhánh chính theo [hướng dẫn nộp](SUBMISSION.md). Nếu hoàn thành cả hai nhánh, gửi minh chứng của nhánh còn lại theo hướng dẫn của Key Coach.
+Nộp bài của nhánh chính theo [hướng dẫn nộp](SUBMISSION.md). Nếu hoàn thành cả hai nhánh, giữ nhánh phụ trong cùng fork, chạy `python verify.py --rerun` trong thư mục của cả hai nhánh và thêm mục `# Nhánh phụ` vào cuối cùng tệp báo cáo. Xem [quy định điểm cộng](RUBRIC.md#điểm-cộng-khi-hoàn-thành-cả-hai-nhánh).
 
 ## Bản đồ repo
 
