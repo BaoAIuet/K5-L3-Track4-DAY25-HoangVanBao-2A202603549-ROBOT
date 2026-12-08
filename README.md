@@ -13,7 +13,9 @@
 
 ---
 
-**Day 25 (11/12/2026) · CS10 Kinematics, Motion Planning & Control · Bài nộp cá nhân.** Bạn chọn **một** trong hai nhánh và làm hết nhánh đó. Hai nhánh có cùng mục tiêu:
+**Day 25 (11/12/2026) · CS10 Kinematics, Motion Planning & Control · Bài nộp cá nhân.** Chọn **AV** hoặc **Robot** làm nhánh chính. **Hoàn thành cả hai nhánh sẽ được cộng điểm.** Xem [quy định điểm cộng](RUBRIC.md#điểm-cộng-khi-hoàn-thành-cả-hai-nhánh).
+
+Hai nhánh có cùng mục tiêu:
 
 - tự viết động học, planner và luật bám đường;
 - chạy vòng kín trong mô phỏng;
@@ -54,7 +56,7 @@ Không nhánh nào dễ hơn hẳn.
 
 ## Bắt đầu
 
-1. Fork [repo đề Day 25](https://github.com/VinUni-AI20k/K5-L3L4-Track4-Day25-Planning-Control), để fork **Public** và đặt tên theo [mẫu của nhánh bạn chọn](SUBMISSION.md#tên-repo). Thay `<Level>` bằng `L3` hoặc `L4` theo lớp của bạn.
+1. Fork [repo đề Day 25](https://github.com/VinUni-AI20k/K5-L3L4-Track4-Day25-Planning-Control), để fork **Public** và đặt tên theo [mẫu của nhánh chính](SUBMISSION.md#tên-repo). Thay `<Level>` bằng `L3` hoặc `L4` theo lớp của bạn.
 2. Clone từ URL HTTPS của fork. Thay `TAI_KHOAN` và `TEN_FORK` bằng tài khoản và tên fork đã đặt.
 
    ```sh
@@ -116,7 +118,7 @@ Bản đầy đủ: [quy tắc chung](RULES.md) và quy tắc riêng của nhán
 
 ## Nộp bài
 
-Chỉ nộp **một** nhánh. Theo [hướng dẫn nộp](SUBMISSION.md) để kiểm tệp, commit từ gốc fork và nộp URL fork Public trên LMS.
+Nộp bài của nhánh chính theo [hướng dẫn nộp](SUBMISSION.md). Nếu hoàn thành cả hai nhánh, gửi minh chứng của nhánh còn lại theo hướng dẫn của Key Coach.
 
 ## Bản đồ repo
 
